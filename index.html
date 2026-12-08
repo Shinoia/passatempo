@@ -289,6 +289,125 @@ body.em-jogo .vs-caixa{display:none!important}
 .hr-setas{display:grid;grid-template-columns:repeat(3,64px);grid-template-rows:repeat(2,52px);gap:6px;justify-content:center;margin:10px auto}
 .hr-setas button{font-size:22px}.hr-setas [data-d=c]{grid-column:2}.hr-setas [data-d=e]{grid-column:1;grid-row:2}.hr-setas [data-d=b]{grid-column:2;grid-row:2}.hr-setas [data-d=d]{grid-column:3;grid-row:2}
 .hr-setas button.aj{border-bottom:3px dotted #2563eb}
+/* ================= CANTINHO INFANTIL ================= */
+.card.ki-home{grid-column:1/-1;background:linear-gradient(120deg,#f43f5e,#f59e0b,#22c55e,#06b6d4,#8b5cf6);color:#fff;border-color:#7c2d12;text-shadow:0 2px 0 #0004;position:relative;overflow:hidden}
+.card.ki-home .ic{font-size:44px;animation:kiPula 1.6s ease-in-out infinite}
+.card.ki-home h2{font-size:26px;margin:6px 0}
+.card.ki-home p{font-size:16px;font-weight:700;color:#fff}
+.ki{background:linear-gradient(180deg,#bae6fd 0%,#e0f2fe 40%,#fef9c3 100%);border-radius:26px;padding:14px 12px 24px;font-family:"Comic Sans MS","Chalkboard SE","Comic Neue","Trebuchet MS",system-ui,sans-serif;color:#1e293b;position:relative;overflow:hidden;min-height:70vh}
+.ki:before{content:"☁️      ☁️             ☁️";position:absolute;top:4px;left:0;right:0;font-size:34px;opacity:.55;white-space:pre;pointer-events:none;animation:kiNuvem 30s linear infinite}
+.ki button{font:inherit;border:0;border-radius:18px;cursor:pointer;color:inherit;background:#fff;box-shadow:0 5px 0 #0002;transition:transform .12s,box-shadow .12s;touch-action:manipulation}
+.ki button:active{transform:translateY(4px);box-shadow:0 1px 0 #0002}
+.ki button:disabled{opacity:.35;cursor:default}
+.ki-mascote{display:flex;align-items:center;gap:10px;margin:26px 0 6px;position:relative}
+.ki-mascote .coruja{font-size:62px;line-height:1;animation:kiPula 2s ease-in-out infinite;cursor:pointer;background:none;box-shadow:none;padding:0}
+.ki-balao{background:#fff;border-radius:20px;padding:10px 16px;font-size:19px;font-weight:700;box-shadow:0 4px 0 #0001;position:relative}
+.ki-balao:before{content:"";position:absolute;left:-10px;top:50%;margin-top:-8px;border:8px solid transparent;border-right-color:#fff;border-left:0}
+.ki-cat{margin-top:18px}
+.ki-cat h3{margin:0 0 10px;font-size:24px;color:#fff;text-shadow:0 3px 0 var(--c),2px 0 0 var(--c),-2px 0 0 var(--c),0 -2px 0 var(--c);letter-spacing:1px}
+.ki-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:12px}
+.ki .ki-card{background:var(--c);color:#fff;padding:14px 8px 12px;text-align:center;box-shadow:0 6px 0 #0003;position:relative}
+.ki-card .e{font-size:46px;display:block;line-height:1.1;animation:kiBalanca 3s ease-in-out infinite}
+.ki-card b{display:block;font-size:18px;margin-top:6px;text-shadow:0 2px 0 #0003;line-height:1.15}
+.ki-card small{display:block;font-size:13px;margin-top:4px;opacity:.95}
+.ki-card .est{position:absolute;top:6px;right:8px;font-size:13px}
+.ki-topo{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px}
+.ki-topo h2{flex:1;margin:0;font-size:24px;color:#fff;text-shadow:0 3px 0 var(--kc),2px 0 0 var(--kc),-2px 0 0 var(--kc),0 -2px 0 var(--kc);min-width:150px}
+.ki-topo button{padding:8px 14px;font-size:17px;font-weight:700}
+.ki-placar{background:#fff;border-radius:16px;padding:6px 12px;font-weight:700;font-size:17px}
+.ki-prog{height:14px;background:#fff;border-radius:10px;margin:10px 0;overflow:hidden;box-shadow:inset 0 2px 0 #0001}
+.ki-prog i{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,var(--kc) 0 12px,#fff6 12px 18px);border-radius:10px;transition:width .4s}
+.ki-perg{font-size:25px;font-weight:700;text-align:center;margin:12px 0 6px;line-height:1.3}
+.ki .ki-ouvir{padding:4px 10px;font-size:20px;vertical-align:middle;background:#fde68a}
+.ki-vis{text-align:center;margin:8px auto;max-width:640px}
+.ki-emo{font-size:96px;line-height:1.1;display:inline-block;animation:kiEntra .5s}
+.ki-pal{font-size:34px;font-weight:700;letter-spacing:6px;margin-top:4px}
+.ki-sombra{filter:brightness(0);opacity:.85}
+.ki-grupo{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;font-size:40px;max-width:330px;margin:auto}
+.ki-ops{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;max-width:640px;margin:14px auto}
+.ki-ops.grande{grid-template-columns:repeat(auto-fit,minmax(90px,1fr))}.ki-ops.grande .ki-op{font-size:52px;padding:14px 6px}
+.ki .ki-op{background:var(--c);color:#fff;font-size:24px;font-weight:700;padding:16px 10px;text-shadow:0 2px 0 #0003;line-height:1.2}
+.ki .ki-op.certo{background:#16a34a;animation:kiPulo .5s;outline:5px solid #fde047}
+.ki .ki-op.errado{animation:kiTreme .4s;background:#94a3b8}
+.ki-fb{text-align:center;font-size:24px;font-weight:700;min-height:34px;margin:8px 0}
+.ki-fb.ok{color:#15803d}.ki-fb.erro{color:#c2410c}
+.ki-fr{display:inline-flex;flex-direction:column;align-items:center;line-height:1.05;vertical-align:middle}
+.ki-fr b{border-bottom:3px solid currentColor;padding:0 6px}.ki-fr i{font-style:normal}
+.ki-slots{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:10px 0}
+.ki-slot{min-width:46px;height:56px;border-radius:14px;background:#fff;border:3px dashed #94a3b8;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:700;padding:0 6px}
+.ki-slot.cheio{border:3px solid var(--kc);background:#fef9c3;animation:kiPulo .4s}
+.ki-pecas{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:14px 0}
+.ki .ki-peca{background:var(--c);color:#fff;font-size:30px;font-weight:700;min-width:58px;padding:10px 12px;text-shadow:0 2px 0 #0003}
+.ki .ki-peca.usada{visibility:hidden}
+.ki .ki-peca.errado{animation:kiTreme .4s}
+.ki-inp{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.ki .ki-inp input{font:inherit;font-size:30px;font-weight:700;text-align:center;text-transform:uppercase;border:4px solid var(--kc);border-radius:18px;padding:8px;width:min(320px,80vw);background:#fff}
+.ki .ki-btok{background:#22c55e;color:#fff;font-size:22px;font-weight:700;padding:12px 20px}
+.ki-dinheiro{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:12px 0}
+.ki .ki-nota{width:96px;height:52px;border-radius:8px;color:#fff;font-weight:700;font-size:20px;text-shadow:0 2px 0 #0004;border:3px solid #fff8}
+.ki .ki-moeda{width:62px;height:62px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fde68a,#ca8a04);color:#713f12;font-weight:700;font-size:17px;border:3px solid #a16207}
+.ki-bandeja{min-height:70px;background:#fff8;border:3px dashed #a3a3a3;border-radius:18px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;padding:8px;max-width:560px;margin:auto}
+.ki-bandeja .ki-nota,.ki-bandeja .ki-moeda{transform:scale(.8)}
+.ki-cena{font-size:22px;text-align:center;background:#fff;border-radius:20px;padding:12px;max-width:560px;margin:8px auto;font-weight:700;line-height:1.5}
+.ki-cena .e{font-size:44px;display:block}
+.ki-genius{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:min(320px,82vw);margin:16px auto}
+.ki .ki-gb{aspect-ratio:1;border-radius:30px;opacity:.55;font-size:40px;box-shadow:0 6px 0 #0003}
+.ki .ki-gb.on{opacity:1;transform:scale(1.06);filter:brightness(1.25)}
+.ki-lab{display:grid;margin:10px auto;width:min(440px,92vw);background:#fff;border-radius:14px;overflow:hidden;touch-action:none;box-shadow:0 6px 0 #0002}
+.ki-lab div{aspect-ratio:1;display:flex;align-items:center;justify-content:center}
+.ki-lab .p{background:#7c3aed}
+.ki-lab .c{background:#fef3c7}
+.ki-setas{display:grid;grid-template-columns:repeat(3,70px);grid-template-rows:repeat(2,62px);gap:8px;justify-content:center;margin:10px auto}
+.ki .ki-setas button{font-size:30px;background:#f59e0b;color:#fff}
+.ki-setas [data-d=c]{grid-column:2}.ki-setas [data-d=e]{grid-column:1;grid-row:2}.ki-setas [data-d=b]{grid-column:2;grid-row:2}.ki-setas [data-d=d]{grid-column:3;grid-row:2}
+.ki-sd{display:grid;grid-template-columns:repeat(4,1fr);width:min(320px,86vw);margin:12px auto;background:#fff;border:5px solid #7c3aed;border-radius:18px;overflow:hidden}
+.ki-sd div{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:38px;border:1px solid #ddd6fe;cursor:pointer}
+.ki-sd div:nth-child(4n+2){border-right:4px solid #7c3aed}
+.ki-sd div:nth-child(n+5):nth-child(-n+8){border-bottom:4px solid #7c3aed}
+.ki-sd .fixo{background:#f5f3ff;cursor:default}
+.ki-sd .sel{background:#fde68a;box-shadow:inset 0 0 0 4px #f59e0b}
+.ki-sd .errado{animation:kiTreme .4s;background:#fecaca}
+.ki-robo{display:grid;width:min(360px,88vw);margin:10px auto;gap:4px;background:#a7f3d0;padding:6px;border-radius:16px}
+.ki-robo div{aspect-ratio:1;background:#ecfdf5;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:28px}
+.ki-prog-robo{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;min-height:48px;background:#fff;border-radius:16px;padding:6px;max-width:440px;margin:8px auto;font-size:26px}
+.ki-prog-robo span{background:#dbeafe;border-radius:8px;padding:2px 6px}
+.ki-prog-robo span.agora{background:#fde047}
+.ki-cmds{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.ki .ki-cmds button{font-size:26px;padding:8px 14px;background:#3b82f6;color:#fff}
+.ki .ki-cmds .vai{background:#22c55e}.ki .ki-cmds .apaga{background:#ef4444}
+.ki-mapa{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;width:min(440px,94vw);margin:10px auto}
+.ki .ki-uf{aspect-ratio:1;border-radius:10px;color:#fff;font-weight:700;font-size:15px;padding:0;text-shadow:0 1px 0 #0004}
+.ki .ki-uf.feito{outline:4px solid #fde047;filter:saturate(1.4)}
+.ki .ki-uf.errado{animation:kiTreme .4s}
+.ki-legenda{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;font-size:14px}
+.ki-legenda span{color:#fff;border-radius:10px;padding:2px 8px;font-weight:700}
+.ki-ordem{display:flex;flex-direction:column;gap:8px;max-width:460px;margin:10px auto}
+.ki .ki-passo{background:var(--c);color:#fff;font-size:21px;font-weight:700;padding:12px;text-align:left;display:flex;align-items:center;gap:10px}
+.ki .ki-passo .n{background:#fff;color:#1e293b;border-radius:50%;min-width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center}
+.ki .ki-passo.feito{background:#16a34a}
+.ki .ki-passo.errado{animation:kiTreme .4s}
+.ki-escolha{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0}
+.ki .ki-escolha button{background:var(--c);color:#fff;font-size:24px;font-weight:700;padding:14px 18px;min-width:72px}
+.ki-fim{text-align:center;padding:20px 0}
+.ki-fim .estrelas{font-size:64px;letter-spacing:6px}
+.ki-fim .estrelas span{display:inline-block;animation:kiEntra .6s backwards}
+.ki-fim .estrelas span.apagada{filter:grayscale(1);opacity:.35}
+.ki-fim h3{font-size:30px;margin:10px 0}
+.ki-fim p{font-size:21px}
+.ki-fim .bts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.ki-fim .bts button{font-size:21px;font-weight:700;padding:14px 20px;background:#f59e0b;color:#fff}
+.ki-fim .bts button+button{background:#3b82f6}
+.ki-tempo{font-size:22px;font-weight:700;text-align:center}
+.ki-conf{position:fixed;top:-50px;z-index:60;pointer-events:none;animation:kiCai 2s ease-in forwards}
+.ki-nota-aviso{font-size:14px;text-align:center;opacity:.75;margin-top:10px}
+@keyframes kiCai{to{transform:translateY(110vh) rotate(600deg)}}
+@keyframes kiPula{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes kiBalanca{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+@keyframes kiPulo{0%{transform:scale(1)}40%{transform:scale(1.15)}100%{transform:scale(1)}}
+@keyframes kiTreme{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@keyframes kiEntra{from{transform:scale(0) rotate(-20deg);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes kiNuvem{from{transform:translateX(-30%)}to{transform:translateX(30%)}}
+@media (prefers-reduced-motion:reduce){.ki *,.ki:before,.card.ki-home .ic{animation:none!important}}
 </style>
 </head>
 <body>
@@ -316,6 +435,7 @@ body.em-jogo .vs-caixa{display:none!important}
 <div class="vs-caixa" id="vs-home"><div class="vs-topo"><b>💡 Você sabia?</b><button id="vs-novo" type="button">🔄 Outra</button></div><p id="vs-txt"></p></div>
 <div class="vs-caixa inuteis" id="inuteis" style="display:none"><div class="vs-topo"><b>🤷 Curiosidades inúteis</b><button id="in-novo" type="button">🔄 Outra</button></div><p id="in-txt"></p></div>
 <div id="menu" class="menu">
+  <a class="card ki-home" href="#infantil"><div class="ic">🧸</div><h2>Cantinho Infantil</h2><p>29 jogos coloridos para crianças aprenderem brincando: letras, números, raciocínio, natureza e dia a dia!</p></a>
   <a class="card" href="#cacapalavras"><div class="ic">🔎</div><h2>Caça-palavras</h2><p>Palavras sobre história, direitos humanos e democracia escondidas na grade.</p></a>
   <a class="card" href="#cruzadinha"><div class="ic">✏️</div><h2>Cruzadinha</h2><p>Dicas sobre Holocausto, direitos civis, Japão imperial e política de drogas.</p></a>
   <a class="card" href="#sudoku"><div class="ic">🔢</div><h2>Sudoku</h2><p>Números de 1 a 9 sem repetir. Ao terminar, um fato histórico com fonte.</p></a>
@@ -617,6 +737,21 @@ body.em-jogo .vs-caixa{display:none!important}
   <div id="hr-msg" class="msg"></div>
 </section>
 
+
+<section class="jogo" id="infantil">
+  <div class="topo"><a class="voltar" href="#">← Início</a><h2>🧸 Cantinho Infantil</h2></div>
+  <div class="ki">
+    <div id="ki-hub">
+      <div class="ki-mascote"><button class="coruja" id="ki-coruja" aria-label="Sabi, a corujinha">🦉</button><div class="ki-balao">Oi! Eu sou a Sabi! Escolha um jogo e vamos aprender brincando! 🎈</div></div>
+      <div id="ki-lista"></div>
+    </div>
+    <div id="ki-tela" style="display:none">
+      <div class="ki-topo"><button id="ki-volta">⬅️ Jogos</button><h2 id="ki-tit"></h2><span class="ki-placar" id="ki-placar"></span><button id="ki-som" aria-label="Som">🔊</button></div>
+      <div class="ki-prog"><i id="ki-prog"></i></div>
+      <div id="ki-area"></div>
+    </div>
+  </div>
+</section>
 
 </main>
 
@@ -1930,7 +2065,7 @@ const ENEM=[{"cat": "ENEM 1998", "p": "(ENEM 1998) Quantas bolinhas de 1 cm de d
 /* ================= CONTA (login opcional com nick + código) ================= */
 /* Link do App da Web do Apps Script (termina em /exec). Guarda logins, progresso, ranking e o contador. */
 const SERVIDOR_URL='https://script.google.com/macros/s/AKfycbzG439rQqMfUq9qFRBdON50NgU3lf6ECE7AJpz-CNLoCmtYDT_9A0_lwIm56mCHfEu7/exec';
-const JOGOS_NOMES={cacapalavras:'🔎 Caça-palavras',cruzadinha:'✏️ Cruzadinha',sudoku:'🔢 Sudoku',criptograma:'🔐 Criptograma',embaralhadas:'🔀 Palavras Embaralhadas',labirinto:'🌀 Labirinto',mapa:'🌍 Onde é?',domino:'🁫 Dominó',trilha:'⭕ Trilha',dama:'⚪ Dama',xadrez:'♞ Xadrez',reversi:'⚫ Reversi',lig4:'🔴 Lig 4',mancala:'🥜 Mancala',batalhanaval:'🚢 Batalha naval',escape:'🗝️ Escape',herois:'🛡️ Os Três Heróis',velha:'❌ Jogo da velha',memoria:'🃏 Jogo da memória'};
+const JOGOS_NOMES={infantil:'🧸 Cantinho Infantil',cacapalavras:'🔎 Caça-palavras',cruzadinha:'✏️ Cruzadinha',sudoku:'🔢 Sudoku',criptograma:'🔐 Criptograma',embaralhadas:'🔀 Palavras Embaralhadas',labirinto:'🌀 Labirinto',mapa:'🌍 Onde é?',domino:'🁫 Dominó',trilha:'⭕ Trilha',dama:'⚪ Dama',xadrez:'♞ Xadrez',reversi:'⚫ Reversi',lig4:'🔴 Lig 4',mancala:'🥜 Mancala',batalhanaval:'🚢 Batalha naval',escape:'🗝️ Escape',herois:'🛡️ Os Três Heróis',velha:'❌ Jogo da velha',memoria:'🃏 Jogo da memória'};
 const LOGIN_KEY='pt-login';
 // limpa dados antigos que versões anteriores do site deixavam no navegador
 ['pt-contador','pt-quiz-v1','pt-quiz-rank-local'].forEach(k=>{try{localStorage.removeItem(k);}catch(e){}});
@@ -3373,7 +3508,373 @@ function inuteisAtualiza(){const on=logado();$('#inuteis').style.display=on?'':'
   if(on&&!inMostrou){inMostrou=true;curPega('inutil');curMostra('inutil','#in-txt',INUTEIS,inUlt);}
   if(!on){inMostrou=false;curFila.inutil.length=0;}}
 curMostra('sabia','#vs-txt',FATOS,vsUlt);
-const INIT={velha:jvNovo,memoria:jmNovo,reversi:rvNovo,lig4:l4Novo,mancala:mcNovo,batalhanaval:bnNovo,escape:esNovo,herois:()=>hrNovo(0),domino:doNovo,trilha:trNovo,dama:dmNovo,xadrez:xzNovo,cacapalavras:wsNovo,cruzadinha:cwNovo,sudoku:sdNovo,criptograma:crNovo,embaralhadas:emNovo,labirinto:lbNovo,quiz:qzNovo,mapa:mpNovo};
+/* ================= CANTINHO INFANTIL ================= */
+const KI_COR=['#ef4444','#f97316','#eab308','#22c55e','#06b6d4','#3b82f6','#8b5cf6','#ec4899'];
+const kiR=n=>Math.floor(Math.random()*n),kiP=a=>a[kiR(a.length)];
+const kiEmb=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=kiR(i+1);[a[i],a[j]]=[a[j],a[i]];}return a;};
+const kiSemAc=t=>String(t).normalize('NFD').replace(/[̀-ͯ]/g,'');
+const kiTxt=h=>String(h).replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
+function kiOps(q,certo,errados){const op=kiEmb([certo,...errados.filter((x,i,a)=>x!==certo&&a.indexOf(x)===i)]);q.ops=op;q.certa=op.indexOf(certo);return q;}
+function kiOutros(lista,certo,n,f=x=>x){return kiEmb(lista.filter(x=>f(x)!==f(certo))).slice(0,n);}
+
+/* ---------- voz, sons e festa ---------- */
+let kiVoz=true,kiAC=null,kiVozPt=null;
+function kiFala(t){
+  try{if(!kiVoz||!window.speechSynthesis)return;speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(kiTxt(t).replace(/[\u{1F000}-\u{1FFFF}←-⯿️‍]/gu,'').replace(/_+/g,' '));
+    u.lang='pt-BR';u.rate=.92;u.pitch=1.15;
+    if(!kiVozPt)kiVozPt=speechSynthesis.getVoices().find(v=>/pt[-_]BR/i.test(v.lang))||null;if(kiVozPt)u.voice=kiVozPt;
+    speechSynthesis.speak(u);}catch(e){}
+}
+function kiTom(f,dur=.2,tipo='triangle',at=0){
+  try{kiAC=kiAC||new (window.AudioContext||window.webkitAudioContext)();const t=kiAC.currentTime+at,o=kiAC.createOscillator(),g=kiAC.createGain();
+    o.type=tipo;o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.22,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    o.connect(g);g.connect(kiAC.destination);o.start(t);o.stop(t+dur+.02);}catch(e){}
+}
+function kiSom(tipo){if(!kiVoz)return;({ok:[523,659,784],erro:[260,200],fim:[523,659,784,1046,784,1046],clique:[700]}[tipo]||[440]).forEach((f,i)=>kiTom(f,tipo==='erro'?.25:.18,tipo==='erro'?'square':'triangle',i*.11));}
+function kiConfete(n=26){
+  for(let i=0;i<n;i++){const s=document.createElement('span');s.className='ki-conf';s.textContent=kiP(['🎉','⭐','🎈','✨','🌟','🍬','🎊','💖']);
+    s.style.left=kiR(96)+'vw';s.style.animationDelay=(Math.random()*.5)+'s';s.style.fontSize=(18+kiR(22))+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),2700);}
+}
+const KI_ELOGIO=['Muito bem!','Isso mesmo!','Você é demais!','Mandou bem!','Parabéns!','Que esperto!','Acertou!','Show de bola!'];
+const KI_ANIMO=['Quase! Tente de novo.','Ops! Tente outra vez.','Não foi dessa vez. Tente de novo!'];
+
+/* ---------- dados ---------- */
+const KI_PAL=[['🐝','ABELHA'],['⚽','BOLA'],['🏠','CASA'],['🎲','DADO'],['🐘','ELEFANTE'],['🔥','FOGO'],['🐱','GATO'],['🦛','HIPOPÓTAMO'],['🏝️','ILHA'],['🐊','JACARÉ'],['🥝','KIWI'],['🦁','LEÃO'],['🐒','MACACO'],['🚢','NAVIO'],['🥚','OVO'],['🦆','PATO'],['🧀','QUEIJO'],['🐭','RATO'],['☀️','SOL'],['🍅','TOMATE'],['🍇','UVA'],['🐄','VACA'],['☕','XÍCARA'],['🦓','ZEBRA'],['🍍','ABACAXI'],['🍌','BANANA'],['🥕','CENOURA'],['🦷','DENTE'],['⭐','ESTRELA'],['🌸','FLOR'],['🦒','GIRAFA'],['🌙','LUA'],['🏍️','MOTO'],['☁️','NUVEM'],['🚌','ÔNIBUS'],['🐟','PEIXE'],['⏰','RELÓGIO'],['🐸','SAPO'],['🚂','TREM'],['🐻','URSO'],['🎸','VIOLÃO'],['🍿','PIPOCA'],['🐴','CAVALO'],['🐰','COELHO'],['🐷','PORCO'],['🐑','OVELHA'],['🌳','ÁRVORE'],['🎩','CHAPÉU'],['🧳','MALA'],['✏️','LÁPIS'],['📖','LIVRO'],['🎂','BOLO'],['🍕','PIZZA'],['🌽','MILHO'],['🍓','MORANGO'],['🍋','LIMÃO'],['🍐','PERA'],['❤️','CORAÇÃO'],['🚀','FOGUETE'],['✈️','AVIÃO'],['🚗','CARRO'],['🚲','BICICLETA'],['⛵','BARCO'],['🐶','CACHORRO'],['🐙','POLVO'],['🐳','BALEIA'],['🦋','BORBOLETA'],['🐢','TARTARUGA'],['🦉','CORUJA'],['🐔','GALINHA'],['🐧','PINGUIM'],['🥑','ABACATE'],['🌧️','CHUVA'],['❄️','NEVE'],['👟','TÊNIS'],['🧦','MEIA'],['🍦','SORVETE'],['🍞','PÃO'],['🥛','LEITE'],['👁️','OLHO'],['👃','NARIZ'],['✋','MÃO'],['🦶','PÉ'],['👄','BOCA'],['🎈','BALÃO'],['🔑','CHAVE'],['🪁','PIPA'],['🌈','ARCO-ÍRIS'],['🍉','MELANCIA'],['🦀','CARANGUEJO']];
+const KI_SIL=[['⚽','BO-LA'],['🏠','CA-SA'],['🐱','GA-TO'],['🦆','PA-TO'],['🎲','DA-DO'],['🐄','VA-CA'],['🐸','SA-PO'],['🌙','LU-A'],['🍇','U-VA'],['🎂','BO-LO'],['🧳','MA-LA'],['🍿','PI-PO-CA'],['🍌','BA-NA-NA'],['🐒','MA-CA-CO'],['🐴','CA-VA-LO'],['🦒','GI-RA-FA'],['🐳','BA-LEI-A'],['🐰','CO-E-LHO'],['🍅','TO-MA-TE'],['🥕','CE-NOU-RA'],['🐊','JA-CA-RÉ'],['🦓','ZE-BRA'],['🐟','PEI-XE'],['🌧️','CHU-VA'],['☁️','NU-VEM'],['🏍️','MO-TO'],['⛵','BAR-CO'],['🚗','CAR-RO'],['🚀','FO-GUE-TE'],['🦋','BOR-BO-LE-TA'],['🐢','TAR-TA-RU-GA'],['🍍','A-BA-CA-XI'],['🍓','MO-RAN-GO'],['🍦','SOR-VE-TE'],['🐶','CA-CHOR-RO'],['🐔','GA-LI-NHA'],['🦉','CO-RU-JA'],['📖','LI-VRO'],['🪁','PI-PA'],['🦷','DEN-TE'],['🍉','ME-LAN-CI-A'],['🥚','O-VO'],['🐭','RA-TO'],['🍋','LI-MÃO'],['🔑','CHA-VE'],['🐷','POR-CO']];
+const KI_RIMA=[['PÃO','MÃO','CHÃO','LEÃO','AVIÃO','BALÃO','CORAÇÃO','LIMÃO','FEIJÃO'],['GATO','PATO','RATO','SAPATO','PRATO','MATO'],['PANELA','JANELA','CANELA','VELA','FIVELA','TIGELA'],['BOLA','COLA','ESCOLA','CEBOLA','SACOLA','GAIOLA'],['NINHO','CARRINHO','PASSARINHO','VIZINHO','CAMINHO','PINHO'],['CADEIRA','GELADEIRA','MAMADEIRA','BANANEIRA','TORNEIRA','MAMADEIRA'],['LUA','RUA','PERUA','CHARRUA'],['ESCADA','SALADA','ESPADA','FADA','ENXADA','CAMBADA'],['FOGUETE','SORVETE','TAPETE','CHICLETE','CAPACETE','SETE'],['DENTE','PENTE','QUENTE','SEMENTE','PRESENTE'],['MACACO','BURACO','CASACO','SACO','TACO'],['CHAPÉU','CÉU','PAPEL','MEL','ANEL']];
+const KI_FRASE=[['O ___ late.','cachorro',['peixe','livro']],['O ___ mia.','gato',['carro','sapo']],['A vaca dá ___.','leite',['suco','pedra']],['A galinha bota ___.','ovo',['bola','pão']],['O peixe vive na ___.','água',['árvore','cama']],['Eu escovo os ___.','dentes',['sapatos','livros']],['À noite eu ___.','durmo',['nado','voo']],['O sol é ___.','quente',['gelado','azul']],['O gelo é ___.','gelado',['quente','doce']],['Eu bebo ___ quando tenho sede.','água',['areia','sabão']],['O pássaro tem ___.','penas',['escamas','rodas']],['Eu leio um ___.','livro',['sapato','copo']],['O avião voa no ___.','céu',['mar','chão']],['Na chuva, uso ___.','guarda-chuva',['óculos de sol','chinelo']],['O macaco come ___.','banana',['pedra','sabão']],['A abelha faz ___.','mel',['leite','pão']],['Eu lavo as mãos com ___.','sabão',['areia','suco']],['O sapo pula na ___.','lagoa',['geladeira','mochila']],['Eu vou à escola de ___.','mochila',['panela','travesseiro']],['A lua aparece à ___.','noite',['tarde','manhã']],['A tartaruga anda ___.','devagar',['rápido','voando']],['O bombeiro apaga o ___.','fogo',['bolo','livro']],['O médico cuida da nossa ___.','saúde',['bicicleta','janela']],['A árvore tem ___ verdes.','folhas',['rodas','dentes']],['Eu durmo na ___.','cama',['pia','mesa']],['O carro anda na ___.','rua',['nuvem','água']],['Quem planta ___ colhe frutos.','sementes',['pedras','sapatos']],['A girafa tem o pescoço ___.','comprido',['curtinho','azul']],['O elefante é ___.','grande',['pequenininho','transparente']],['A formiga é ___.','pequena',['enorme','gigante']]];
+const KI_BICHOS=['🐶','🐱','🐭','🐰','🦊','🐻','🐼','🐨','🐯','🦁','🐮','🐷','🐸','🐵','🐔','🐧','🐤','🦆','🦉','🐝','🦋','🐞','🐢','🐙','🐠','🐳','🐬','🦀'];
+const KI_FRUTAS=['🍎','🍌','🍇','🍓','🍉','🍍','🥝','🍐','🍊','🍋','🍒','🥭'];
+const KI_CAT={frutas:['🍎','🍌','🍇','🍓','🍉','🍍','🍐','🍊','🍒','🥭'],animais:['🐶','🐱','🐮','🐷','🐸','🦁','🐵','🐔','🐰','🐻'],'meios de transporte':['🚗','🚌','🚲','✈️','🚂','🚢','🏍️','🚁','🚜','🚀'],roupas:['👕','👖','👗','🧦','🧥','👟','🧢','🧣','🩳','👚'],'instrumentos musicais':['🎸','🥁','🎹','🎺','🎻','🪗','🎷','🪘'],'legumes e verduras':['🥕','🥦','🌽','🥒','🍆','🥬','🧅','🧄','🫑','🥔'],'esportes':['⚽','🏀','🏐','🎾','🏓','🏈','⚾','🏸'],'coisas do céu':['☀️','🌙','⭐','☁️','🌈','⚡']};
+const KI_SOMBRA=['🐶','🐱','🐰','🦊','🐻','🐘','🦒','🐢','🦋','🐝','🐙','🐳','🐧','🦉','🐔','🦀','✈️','🚲','🚗','🎸','☂️','🍎','🍌','🍐','🌵','🌳','🏠','⏰','🔑','✂️','🎈','⚓','🦕','🦖','🐌','🐿️'];
+const KI_COME=[['🐰','o coelho','🥕','Cenoura'],['🐒','o macaco','🍌','Banana'],['🐄','a vaca','🌿','Capim'],['🐼','o panda','🎋','Bambu'],['🐿️','o esquilo','🌰','Castanha'],['🐝','a abelha','🌸','Néctar das flores'],['🐔','a galinha','🌽','Milho'],['🐸','o sapo','🪰','Mosquitos'],['🦁','o leão','🥩','Carne'],['🐧','o pinguim','🐟','Peixe'],['🐨','o coala','🍃','Folhas de eucalipto'],['🐛','a lagarta','🍃','Folhas'],['🐴','o cavalo','🌾','Capim e feno'],['🐦','o passarinho','🐛','Minhocas e sementes'],['🦒','a girafa','🌳','Folhas das árvores'],['🐻','o urso','🍯','Mel e frutas'],['🐬','o golfinho','🐟','Peixe'],['🐢','a tartaruga-marinha','🪼','Águas-vivas'],['🐶','o cachorro','🦴','Ração'],['🦜','a arara','🥥','Frutos e sementes']];
+const KI_LIXO_B=[['📄 Papel','#2563eb'],['🧴 Plástico','#dc2626'],['🍾 Vidro','#16a34a'],['🥫 Metal','#ca8a04'],['🍌 Orgânico','#78350f']];
+const KI_LIXO=[['📰','Jornal velho',0],['📦','Caixa de papelão',0],['📄','Folha de caderno',0],['✉️','Envelope',0],['🛍️','Sacola plástica',1],['🥤','Copo plástico',1],['🧴','Frasco de xampu',1],['🪀','Brinquedo de plástico quebrado',1],['🍾','Garrafa de vidro',2],['🫙','Pote de vidro',2],['🥃','Copo de vidro',2],['🥫','Lata de molho',3],['🔩','Parafuso',3],['🥤','Latinha de refrigerante',3],['🍌','Casca de banana',4],['🍎','Resto de maçã',4],['🥚','Casca de ovo',4],['🍂','Folhas secas',4],['🥔','Casca de batata',4]];
+const KI_CORPO=[['Com o que a gente enxerga?','👁️','Olhos'],['Com o que a gente escuta?','👂','Orelhas'],['Com o que a gente sente o cheiro?','👃','Nariz'],['Com o que a gente mastiga?','🦷','Dentes'],['Com o que a gente anda?','🦶','Pés'],['Com o que a gente pega as coisas?','✋','Mãos'],['Com o que a gente pensa?','🧠','Cérebro'],['O que bate no nosso peito e leva o sangue pelo corpo?','❤️','Coração'],['Com o que a gente respira o ar?','🫁','Pulmões'],['Com o que a gente sente o gosto da comida?','👅','Língua'],['O que sustenta o nosso corpo por dentro?','🦴','Ossos'],['Com o que a gente fala e sorri?','👄','Boca'],['O que a gente usa para fazer força e se mexer?','💪','Músculos']];
+const KI_UF=[['AC','Acre','do Acre','Rio Branco','N',0,2],['AL','Alagoas','de Alagoas','Maceió','NE',6,3],['AP','Amapá','do Amapá','Macapá','N',4,0],['AM','Amazonas','do Amazonas','Manaus','N',1,1],['BA','Bahia','da Bahia','Salvador','NE',4,3],['CE','Ceará','do Ceará','Fortaleza','NE',5,1],['DF','Distrito Federal','do Distrito Federal','Brasília','CO',3,3],['ES','Espírito Santo','do Espírito Santo','Vitória','SE',4,4],['GO','Goiás','de Goiás','Goiânia','CO',2,3],['MA','Maranhão','do Maranhão','São Luís','NE',4,1],['MT','Mato Grosso','do Mato Grosso','Cuiabá','CO',2,2],['MS','Mato Grosso do Sul','do Mato Grosso do Sul','Campo Grande','CO',1,3],['MG','Minas Gerais','de Minas Gerais','Belo Horizonte','SE',3,4],['PA','Pará','do Pará','Belém','N',3,1],['PB','Paraíba','da Paraíba','João Pessoa','NE',6,2],['PR','Paraná','do Paraná','Curitiba','S',1,5],['PE','Pernambuco','de Pernambuco','Recife','NE',5,2],['PI','Piauí','do Piauí','Teresina','NE',4,2],['RJ','Rio de Janeiro','do Rio de Janeiro','Rio de Janeiro','SE',3,5],['RN','Rio Grande do Norte','do Rio Grande do Norte','Natal','NE',6,1],['RS','Rio Grande do Sul','do Rio Grande do Sul','Porto Alegre','S',1,7],['RO','Rondônia','de Rondônia','Porto Velho','N',1,2],['RR','Roraima','de Roraima','Boa Vista','N',2,0],['SC','Santa Catarina','de Santa Catarina','Florianópolis','S',1,6],['SP','São Paulo','de São Paulo','São Paulo','SE',2,4],['SE','Sergipe','de Sergipe','Aracaju','NE',5,3],['TO','Tocantins','do Tocantins','Palmas','N',3,2]];
+const KI_REG={N:['Norte','#16a34a'],NE:['Nordeste','#ea580c'],CO:['Centro-Oeste','#ca8a04'],SE:['Sudeste','#2563eb'],S:['Sul','#9333ea']};
+const KI_DN={dia:[['☀️','Sol forte no céu'],['🌻','Girassol aberto'],['🏖️','Praia ensolarada'],['🐓','Galo cantando'],['🌅','Sol nascendo'],['😎','Óculos de sol'],['🏫','Hora da escola']],noite:[['🌙','Lua no céu'],['⭐','Estrelas brilhando'],['🦉','Coruja acordada'],['🦇','Morcego voando'],['😴','Hora de dormir'],['🌃','Cidade com luzes acesas'],['🛏️','Pijama e cama']],frio:[['⛄','Boneco de neve'],['🧣','Cachecol'],['🧤','Luvas'],['❄️','Floco de neve'],['🧥','Casaco grosso'],['☕','Chocolate quente'],['🥶','Tremendo de frio']],calor:[['🏖️','Praia'],['🍦','Sorvete'],['🩳','Bermuda'],['🕶️','Óculos de sol'],['🌞','Sol bem quente'],['🍉','Melancia geladinha'],['🥵','Suando de calor']]};
+const KI_TRANS=[['🚦','O sinal de pedestre está 🔴 vermelho. O que você faz?','Espero o sinal ficar verde',['Atravesso correndo','Atravesso de olhos fechados']],['🚶','O sinal de pedestre ficou 🟢 verde. O que você faz?','Atravesso olhando para os lados',['Atravesso correndo sem olhar','Fico parado para sempre']],['🦓','Onde é o lugar certo de atravessar a rua?','Na faixa de pedestres',['No meio dos carros','Atrás do ônibus']],['🚗','Você entrou no carro. O que faz primeiro?','Coloco o cinto de segurança',['Abro a janela e coloco a cabeça para fora','Fico em pé no banco']],['👶','Onde a criança deve andar no carro?','No banco de trás, com cadeirinha ou cinto',['No colo de alguém no banco da frente','No porta-malas']],['🚲','Vai andar de bicicleta. O que é importante usar?','Capacete',['Chinelo de dedo','Boné virado para trás']],['⚽','Onde é seguro brincar de bola?','No parque ou no quintal',['Na rua, no meio dos carros','Perto da avenida']],['👀','Antes de atravessar a rua, a gente deve...','Olhar para os dois lados',['Olhar só para o celular','Fechar os olhos']],['🚌','Para descer do ônibus, a gente espera...','O ônibus parar de vez',['O ônibus ainda andando','Pular pela janela']],['🏍️','Quem anda de moto precisa usar...','Capacete',['Óculos de natação','Chapéu de palha']],['🚸','Esta placa avisa que ali passam...','Crianças',['Bicicletas de corrida','Aviões']],['🚶‍♀️','Onde o pedestre deve andar?','Na calçada',['No meio da rua','Na ciclovia dos ônibus']],['🟡','Quando o sinal dos carros fica amarelo, quer dizer...','Atenção, ele vai fechar',['Pode acelerar','Pode estacionar']],['🤝','Para atravessar a rua, a criança pequena deve...','Dar a mão para um adulto',['Ir sozinha correndo','Esperar o cachorro ir na frente']]];
+const KI_EMO=[['😀','Feliz'],['😢','Triste'],['😠','Bravo'],['😨','Com medo'],['😲','Surpreso'],['😴','Com sono'],['🤢','Enjoado'],['😳','Envergonhado'],['🥰','Cheio de amor'],['🤔','Pensativo'],['😂','Rindo muito'],['🤒','Doente']];
+const KI_SIT=[['Você ganhou um presente!','😀'],['Seu sorvete caiu no chão.','😢'],['Alguém pegou seu brinquedo sem pedir.','😠'],['Faltou luz e ficou tudo escuro.','😨'],['Fizeram uma festa surpresa para você!','😲'],['Já é bem tarde da noite.','😴'],['Você comeu demais e a barriga dói.','🤢'],['Você caiu na frente da turma.','😳'],['A vovó veio te dar um abraço.','🥰'],['O palhaço fez uma careta engraçada.','😂'],['Você está com febre.','🤒']];
+const KI_ROTINA=[['Lavar as mãos',[['🚰','Abrir a torneira e molhar as mãos'],['🧼','Passar sabão'],['👐','Esfregar bem, entre os dedos'],['💧','Enxaguar'],['🧻','Secar as mãos']]],['Escovar os dentes',[['🪥','Pegar a escova'],['🧴','Colocar um pouquinho de pasta'],['😁','Escovar todos os dentes'],['💦','Enxaguar a boca']]],['Tomar banho',[['🚿','Ligar o chuveiro'],['🧼','Ensaboar o corpo'],['💦','Enxaguar a espuma'],['🛁','Secar com a toalha'],['👕','Vestir roupa limpa']]],['Manhã de escola',[['⏰','Acordar'],['🥣','Tomar café da manhã'],['🪥','Escovar os dentes'],['🎒','Pegar a mochila e ir para a escola']]],['Hora de dormir',[['🛁','Tomar banho'],['👚','Vestir o pijama'],['🛏️','Deitar na cama'],['😴','Dormir']]],['Hora de comer',[['🧼','Lavar as mãos'],['🍽️','Sentar à mesa'],['🍛','Comer a comida'],['🪥','Escovar os dentes']]],['Plantar uma semente',[['🕳️','Cavar um buraquinho'],['🌰','Colocar a semente'],['🟫','Cobrir com terra'],['💧','Regar'],['🌱','Esperar brotar']]],['Fazer um sanduíche',[['🧼','Lavar as mãos'],['🍞','Pegar duas fatias de pão'],['🧀','Colocar o queijo'],['🥪','Fechar o sanduíche'],['😋','Comer']]],['Cuidar de um machucado',[['🗣️','Avisar um adulto'],['💧','Lavar com água e sabão'],['🩹','Colocar um curativo']]],['Guardar os brinquedos',[['🧸','Juntar os brinquedos'],['📦','Colocar na caixa'],['🗄️','Guardar a caixa no lugar']]]];
+const KI_LOJA=[['🍦','um sorvete'],['🍌','uma banana'],['🍞','um pão'],['🥛','um leite'],['🍫','um chocolate'],['🧃','um suco'],['🍭','um pirulito'],['✏️','um lápis'],['📒','um caderno'],['🎈','um balão'],['🍎','uma maçã'],['🧀','um queijo'],['🥚','uma dúzia de ovos'],['🪀','um ioiô']];
+
+/* ---------- jogos ---------- */
+const KI_JOGOS=[
+ /* LETRAS */
+ {id:'letra',cat:'Letras e palavras',ic:'🔤',nome:'Qual é a letra?',idade:'4 a 6 anos',gera(){const[e,p]=kiP(KI_PAL),l=kiSemAc(p[0]);
+   return kiOps({txt:'Com que letra começa?',fala:'Com que letra começa '+p.toLowerCase()+'?',vis:`<div class="ki-emo">${e}</div><div class="ki-pal">_${p.slice(1)}</div>`,grande:1,depois:p},l,kiOutros('ABCDEFGIJLMNOPRSTUVZ'.split(''),l,2));}},
+ {id:'monta',cat:'Letras e palavras',ic:'🧩',nome:'Monta a palavra',idade:'5 a 8 anos',rodadas:8,rodada(){
+   const lim=ki.rod<=3?4:ki.rod<=6?5:7,ls=KI_PAL.filter(x=>[...x[1]].length<=lim&&[...x[1]].length>=3&&!/-/.test(x[1])),[e,p]=kiP(ls),partes=[...p];
+   kiMontar(e,partes,ki.rod>3?kiOutros('ABCDEFGILMNOPRSTUV'.split(''),'',1).filter(x=>!partes.includes(x)):[],p,'Monte o nome da figura!');}},
+ {id:'silabas',cat:'Letras e palavras',ic:'🧱',nome:'Sílabas',idade:'6 a 8 anos',rodadas:8,rodada(){
+   const ls=KI_SIL.filter(x=>x[1].split('-').length<=(ki.rod<=3?2:ki.rod<=6?3:4)),[e,s]=kiP(ls),partes=s.split('-');
+   const extras=kiEmb(KI_SIL.flatMap(x=>x[1].split('-')).filter(x=>!partes.includes(x))).slice(0,ki.rod>2?2:1);
+   kiMontar(e,partes,[...new Set(extras)],partes.join(''),'Junte as sílabas!');}},
+ {id:'ditado',cat:'Letras e palavras',ic:'✍️',nome:'Ditado falado',idade:'6 a 9 anos',rodadas:8,rodada(){
+   const ls=KI_PAL.filter(x=>[...x[1]].length<=(ki.rod<=4?4:7)&&!/-/.test(x[1])),[e,p]=kiP(ls);ki.pal=p;ki.errou=false;ki.dicas=0;
+   $('#ki-area').innerHTML=`<p class="ki-perg">Ouça e escreva a palavra! <button class="ki-ouvir" id="ki-ouvir">🔊</button></p><div class="ki-vis"><div class="ki-emo">${e}</div></div>
+    <div class="ki-inp"><input id="ki-dit" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" maxlength="14" aria-label="Escreva a palavra"><button class="ki-btok" id="ki-dok">✅ Pronto</button></div>
+    <p class="ki-fb" id="ki-fb"></p>`;
+   const fala=()=>kiFala('Escreva: '+p.toLowerCase());fala();$('#ki-ouvir').onclick=fala;
+   const ok=()=>{if(ki.trava)return;const v=kiSemAc($('#ki-dit').value.trim().toUpperCase());if(!v)return;
+     if(v===kiSemAc(p))kiAcerto('Escreve assim: '+p);
+     else{kiErro();ki.dicas++;$('#ki-fb').innerHTML+=`<br><small>Dica: começa com <b>${p.slice(0,ki.dicas)}</b> e tem ${[...p].length} letras.</small>`;}};
+   $('#ki-dok').onclick=ok;$('#ki-dit').onkeydown=ev=>{if(ev.key==='Enter')ok();};setTimeout(()=>{try{$('#ki-dit').focus();}catch(e){}},50);}},
+ {id:'rima',cat:'Letras e palavras',ic:'🎵',nome:'Rima ou não rima?',idade:'5 a 8 anos',gera(){
+   const g=kiP(KI_RIMA),[a,b]=kiEmb([...new Set(g)]),outros=KI_RIMA.filter(x=>x!==g).flat();
+   if(Math.random()<.5)return kiOps({txt:`Qual palavra rima com <b>${a}</b>?`,depois:`${a} rima com ${b}!`},b,kiEmb(outros).slice(0,2));
+   const rima=Math.random()<.5,c=rima?b:kiP(outros);
+   return kiOps({txt:`<b>${a}</b> e <b>${c}</b>. Rima?`,fala:a+' e '+c+'. Rima?',depois:rima?`Sim! ${a} e ${c} terminam com o mesmo som.`:`Não! ${a} e ${c} não terminam com o mesmo som.`},rima?'👍 Rima':'👎 Não rima',[rima?'👎 Não rima':'👍 Rima']);}},
+ {id:'frase',cat:'Letras e palavras',ic:'📝',nome:'Complete a frase',idade:'7 a 10 anos',gera(){const[f,c,e]=kiP(KI_FRASE);
+   return kiOps({txt:f.replace('___','<u>&nbsp;?&nbsp;</u>'),fala:f.replace('___','...'),depois:f.replace('___',c)},c,e);}},
+ /* NÚMEROS */
+ {id:'conta',cat:'Números e contas',ic:'🔢',nome:'Conta os bichinhos',idade:'3 a 6 anos',gera(){const n=1+kiR(ki.rod<=4?5:10),e=kiP(KI_BICHOS);
+   return kiOps({txt:'Quantos bichinhos tem aqui?',vis:`<div class="ki-grupo">${e.repeat(n)}</div>`,grande:1,depois:`Tem ${n}!`},String(n),kiEmb([n-2,n-1,n+1,n+2].filter(x=>x>0)).slice(0,2).map(String));}},
+ {id:'maior',cat:'Números e contas',ic:'⚖️',nome:'Maior ou menor?',idade:'5 a 7 anos',gera(){
+   if(ki.rod<=5){let a=1+kiR(8),b=1+kiR(8);while(b===a)b=1+kiR(8);const e=kiP(KI_FRUTAS),mais=Math.random()<.6;
+     const ga=`<span class="ki-grupo" style="font-size:30px">${e.repeat(a)}</span>`,gb=`<span class="ki-grupo" style="font-size:30px">${e.repeat(b)}</span>`;
+     return kiOps({txt:`Onde tem <b>${mais?'MAIS':'MENOS'}</b> ${e}?`,fala:'Onde tem '+(mais?'mais':'menos')+'?'},(mais?a>b:a<b)?ga:gb,[(mais?a>b:a<b)?gb:ga]);}
+   const ns=kiEmb([...Array(ki.rod<=8?20:100).keys()].map(x=>x+1)).slice(0,3),mai=Math.random()<.5,c=mai?Math.max(...ns):Math.min(...ns);
+   return kiOps({txt:`Qual número é o <b>${mai?'MAIOR':'MENOR'}</b>?`,grande:1},String(c),ns.filter(x=>x!==c).map(String));}},
+ {id:'continhas',cat:'Números e contas',ic:'⚡',nome:'Continhas relâmpago',idade:'6 a 10 anos',tempo:60,gera(){
+   const lim=5+ki.ac,soma=Math.random()<.55;let a=kiR(lim+1),b=kiR(lim+1);if(!soma&&b>a)[a,b]=[b,a];const r=soma?a+b:a-b;
+   return kiOps({txt:`${a} ${soma?'+':'−'} ${b} = ?`,fala:`${a} ${soma?'mais':'menos'} ${b}`,grande:1},String(r),kiEmb([r-2,r-1,r+1,r+2,r+3].filter(x=>x>=0)).slice(0,3).map(String));}},
+ {id:'tabuada',cat:'Números e contas',ic:'✖️',nome:'Tabuada desafio',idade:'8 a 11 anos',inicio(){
+   $('#ki-area').innerHTML=`<p class="ki-perg">Qual tabuada você quer treinar?</p><div class="ki-escolha">${[2,3,4,5,6,7,8,9,10].map((n,i)=>`<button data-n="${n}" style="--c:${KI_COR[i%8]}">${n}</button>`).join('')}<button data-n="0" style="--c:#0f766e">🎲 Todas</button></div>`;
+   kiFala('Qual tabuada você quer treinar?');
+   $('#ki-area').querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{ki.tab=+b.dataset.n;ki.fila=kiEmb([1,2,3,4,5,6,7,8,9,10]);kiProx();});},
+  gera(){const n=ki.tab||2+kiR(9),k=ki.fila[(ki.rod-1)%10],r=n*k;
+   return kiOps({txt:`${n} × ${k} = ?`,fala:`${n} vezes ${k}`,grande:1},String(r),kiEmb([r+n,r-n,r+1,r-1,r+2].filter(x=>x>0&&x!==r)).slice(0,3).map(String));}},
+ {id:'troco',cat:'Números e contas',ic:'🛒',nome:'Troco do mercadinho',idade:'8 a 11 anos',rodadas:8,rodada(){
+   const[e,nome]=kiP(KI_LOJA),preco=1+kiR(ki.rod<=3?4:ki.rod<=6?9:18),nota=[5,10,20,50].find(n=>n>preco&&(ki.rod<=3||n>=preco+2))||50;
+   ki.troco=nota-preco;ki.dado=[];ki.errou=false;
+   const NT={1:['moeda',''],2:['nota','#38bdf8'],5:['nota','#a855f7'],10:['nota','#ef4444'],20:['nota','#f59e0b']},bt=v=>NT[v][0]==='moeda'?`<button class="ki-moeda" data-v="${v}">R$ ${v}</button>`:`<button class="ki-nota" data-v="${v}" style="background:${NT[v][1]}">R$ ${v}</button>`;
+   $('#ki-area').innerHTML=`<div class="ki-cena"><span class="e">🧒 ${e}</span>A criança comprou ${nome} de <b>R$ ${preco}</b> e pagou com <b>R$ ${nota}</b>.<br>Quanto é o troco? Toque no dinheiro para dar o troco.</div>
+    <div class="ki-dinheiro">${[1,2,5,10,20].filter(v=>v<=ki.troco).map(bt).join('')}</div>
+    <div class="ki-bandeja" id="ki-band"><span style="opacity:.6">Troco aqui 👇</span></div>
+    <p class="ki-tempo">Você deu: R$ <span id="ki-soma">0</span></p>
+    <div class="ki-escolha"><button style="--c:#94a3b8" id="ki-limpa">↩️ Começar de novo</button><button style="--c:#22c55e" id="ki-tok">✅ Pronto</button></div><p class="ki-fb" id="ki-fb"></p>`;
+   kiFala(`A criança comprou ${nome} de ${preco} reais e pagou com ${nota} reais. Quanto é o troco?`);
+   const desenha=()=>{$('#ki-band').innerHTML=ki.dado.length?ki.dado.map((v,i)=>bt(v).replace('data-v=','data-i="'+i+'" data-x=')).join(''):'<span style="opacity:.6">Troco aqui 👇</span>';$('#ki-soma').textContent=ki.dado.reduce((a,b)=>a+b,0);};
+   $('#ki-area').querySelector('.ki-dinheiro').onclick=ev=>{const b=ev.target.closest('[data-v]');if(!b||ki.trava)return;kiSom('clique');ki.dado.push(+b.dataset.v);desenha();};
+   $('#ki-band').onclick=ev=>{const b=ev.target.closest('[data-i]');if(!b||ki.trava)return;ki.dado.splice(+b.dataset.i,1);desenha();};
+   $('#ki-limpa').onclick=()=>{ki.dado=[];desenha();};
+   $('#ki-tok').onclick=()=>{if(ki.trava)return;const s=ki.dado.reduce((a,b)=>a+b,0);
+     if(s===ki.troco)kiAcerto(`${nota} − ${preco} = ${ki.troco}. Troco certinho!`);
+     else{kiErro(s>ki.troco?'Passou! Tire um pouco do troco.':'Ainda falta! Dê mais um pouco.');}};}},
+ {id:'relogio',cat:'Números e contas',ic:'⏰',nome:'Que horas são?',idade:'7 a 10 anos',gera(){
+   const h=1+kiR(12),m=ki.rod<=4?0:ki.rod<=7?kiP([0,30]):kiP([0,15,30,45]),f=(h,m)=>`${h}:${String(m).padStart(2,'0')}`;
+   const errados=kiEmb([f(h%12+1,m),f((h+10)%12+1,m),f(h,(m+30)%60),f(m/5||12,h*5%60)]).filter(x=>x!==f(h,m));
+   const fala=m===0?`${h} ${h===1?'hora':'horas'}`:m===30?`${h} e meia`:m===15?`${h} e quinze`:`${h} e quarenta e cinco`;
+   return kiOps({txt:'Que horas o relógio está marcando?',vis:kiRelogio(h,m),grande:0,depois:`São ${fala}!`},f(h,m),errados.slice(0,2));}},
+ {id:'fracao',cat:'Números e contas',ic:'🍕',nome:'Frações de pizza',idade:'8 a 11 anos',gera(){
+   const d=ki.rod<=3?kiP([2,4]):kiP([2,3,4,6,8]),k=1+kiR(d-1),fr=(a,b)=>`<span class="ki-fr"><b>${a}</b><i>${b}</i></span>`;
+   const errados=[fr(d-k,d),fr(k,d+1),fr(k+1,d),fr(1,k+1)].filter(x=>x!==fr(k,d));
+   return kiOps({txt:'Que parte da pizza tem calabresa?',vis:kiPizza(d,k),depois:`${k} de ${d} pedaços: ${k}/${d}!`},fr(k,d),kiEmb([...new Set(errados)]).slice(0,2));}},
+ /* RACIOCÍNIO */
+ {id:'sequencia',cat:'Raciocínio',ic:'🔁',nome:'O que vem depois?',idade:'4 a 8 anos',gera(){
+   const pad=kiP(ki.rod<=3?['AB','AAB']:ki.rod<=6?['AB','AAB','ABB','ABC']:['ABC','AABB','ABCC','ABAC']),set=kiEmb(kiP([KI_FRUTAS,KI_BICHOS,['🔴','🔵','🟢','🟡','🟣','🟠'],['⭐','❤️','🔷','🟩','🔺','🌙']])).slice(0,4);
+   const seq=[],tam=pad.length*2+1+kiR(pad.length);for(let i=0;i<tam;i++)seq.push(set['ABC'.indexOf(pad[i%pad.length])]);
+   const prox=set['ABC'.indexOf(pad[tam%pad.length])];
+   return kiOps({txt:'O que vem depois?',vis:`<div class="ki-grupo" style="max-width:600px">${seq.join('')}❓</div>`,grande:1},prox,set.filter(x=>x!==prox).slice(0,2));}},
+ {id:'intruso',cat:'Raciocínio',ic:'🕵️',nome:'Quem não combina?',idade:'4 a 8 anos',gera(){
+   const cs=Object.keys(KI_CAT),a=kiP(cs),b=kiP(cs.filter(x=>x!==a)),tres=kiEmb(KI_CAT[a]).slice(0,3),intr=kiP(KI_CAT[b]);
+   return kiOps({txt:'Qual destes <b>não combina</b> com os outros?',grande:1,depois:`Os outros são ${a}!`},intr,tres);}},
+ {id:'sombra',cat:'Raciocínio',ic:'👤',nome:'De quem é a sombra?',idade:'3 a 6 anos',gera(){const tr=kiEmb(KI_SOMBRA).slice(0,3),c=tr[0];
+   return kiOps({txt:'De quem é esta sombra?',vis:`<div class="ki-emo ki-sombra">${c}</div>`,grande:1},c,tr.slice(1));}},
+ {id:'genius',cat:'Raciocínio',ic:'🎨',nome:'Siga a sequência',idade:'5 a 10 anos',inicio:kiGenius,pontos:1},
+ {id:'labirinto',cat:'Raciocínio',ic:'🐭',nome:'Labirinto do ratinho',idade:'4 a 9 anos',rodadas:5,rodada:kiLabirinto,tecla:kiLabTecla},
+ {id:'sudoku',cat:'Raciocínio',ic:'🍓',nome:'Sudoku de frutas',idade:'6 a 9 anos',rodadas:3,rodada:kiSudoku},
+ {id:'robo',cat:'Raciocínio',ic:'🤖',nome:'Programando o robô',idade:'6 a 11 anos',rodadas:6,rodada:kiRobo},
+ /* MUNDO */
+ {id:'comida',cat:'Natureza e mundo',ic:'🥕',nome:'Quem come o quê?',idade:'5 a 9 anos',gera(){
+   const[a,n,f,fn]=kiP(KI_COME),op=x=>`${x[2]}<br><small>${x[3]}</small>`;
+   if(Math.random()<.7)return kiOps({txt:`O que ${n} come?`,vis:`<div class="ki-emo">${a}</div>`},op([a,n,f,fn]),kiOutros(KI_COME,[a,n,f,fn],2,x=>x[2]).map(op));
+   const ou=kiOutros(KI_COME,[a,n,f,fn],2,x=>x[2]);return kiOps({txt:`Quem come <b>${fn.toLowerCase()}</b>?`,vis:`<div class="ki-emo">${f}</div>`,grande:1},a,ou.map(x=>x[0]));}},
+ {id:'lixo',cat:'Natureza e mundo',ic:'♻️',nome:'Lixo no lugar certo',idade:'5 a 10 anos',gera(){const[e,n,b]=kiP(KI_LIXO);
+   const q={txt:`Em qual lixeira vai: <b>${n}</b>?`,vis:`<div class="ki-emo">${e}</div>`,ops:KI_LIXO_B.map(x=>x[0]),cores:KI_LIXO_B.map(x=>x[1]),certa:b,depois:`${n} vai na lixeira de ${KI_LIXO_B[b][0].split(' ')[1].toLowerCase()}!`};return q;}},
+ {id:'corpo',cat:'Natureza e mundo',ic:'🫀',nome:'Corpo humano',idade:'5 a 9 anos',gera(){const c=kiP(KI_CORPO),op=x=>`<span style="font-size:44px">${x[1]}</span><br>${x[2]}`;
+   return kiOps({txt:c[0]},op(c),kiOutros(KI_CORPO,c,2,x=>x[1]).map(op));}},
+ {id:'capitais',cat:'Natureza e mundo',ic:'🏛️',nome:'Estados e capitais',idade:'8 a 12 anos',gera(){const u=kiP(KI_UF);
+   if(Math.random()<.75)return kiOps({txt:`Qual é a capital ${u[2]}?`,vis:`<div class="ki-cena" style="background:${KI_REG[u[4]][1]};color:#fff">${u[0]} · Região ${KI_REG[u[4]][0]}</div>`,depois:`A capital ${u[2]} é ${u[3]}.`},u[3],kiOutros(KI_UF,u,2,x=>x[3]).map(x=>x[3]));
+   return kiOps({txt:`Em que região fica o estado ${u[2]}?`,depois:`${u[1]} fica na região ${KI_REG[u[4]][0]}.`},KI_REG[u[4]][0],kiOutros(Object.values(KI_REG).map(x=>x[0]),KI_REG[u[4]][0],2));}},
+ {id:'mapa',cat:'Natureza e mundo',ic:'🗺️',nome:'Mapa do Brasil',idade:'8 a 12 anos',rodadas:10,inicio(){ki.ufs=kiEmb(KI_UF).slice(0,10);kiProx();},rodada:kiMapa},
+ {id:'dianoite',cat:'Natureza e mundo',ic:'🌗',nome:'Dia ou noite? Frio ou calor?',idade:'4 a 7 anos',gera(){
+   const dn=Math.random()<.5,[a,b]=dn?['dia','noite']:['frio','calor'],lado=Math.random()<.5?a:b,[e,n]=kiP(KI_DN[lado]),lb={dia:'☀️ Dia',noite:'🌙 Noite',frio:'🥶 Frio',calor:'🥵 Calor'};
+   const q={txt:dn?'Isto combina com o dia ou com a noite?':'Isto combina com frio ou com calor?',vis:`<div class="ki-emo">${e}</div><div class="ki-pal" style="font-size:24px;letter-spacing:1px">${n}</div>`,ops:[lb[a],lb[b]],certa:lado===a?0:1,grande:0};return q;}},
+ /* DIA A DIA */
+ {id:'transito',cat:'Cidadania e dia a dia',ic:'🚦',nome:'Trânsito seguro',idade:'5 a 10 anos',gera(){const t=kiP(KI_TRANS);
+   return kiOps({txt:t[1],vis:`<div class="ki-emo">${t[0]}</div>`},t[2],t[3]);}},
+ {id:'emocoes',cat:'Cidadania e dia a dia',ic:'😊',nome:'Emoções',idade:'4 a 8 anos',gera(){
+   if(Math.random()<.5){const c=kiP(KI_EMO);return kiOps({txt:'Como essa carinha está se sentindo?',vis:`<div class="ki-emo">${c[0]}</div>`},c[1],kiOutros(KI_EMO,c,2,x=>x[1]).map(x=>x[1]));}
+   const s=kiP(KI_SIT);return kiOps({txt:s[0]+' Como você se sente?',grande:1},s[1],kiOutros(KI_EMO.map(x=>x[0]),s[1],2));}},
+ {id:'higiene',cat:'Cidadania e dia a dia',ic:'🧼',nome:'Higiene e rotina',idade:'4 a 8 anos',rodadas:6,inicio(){ki.fila=kiEmb(KI_ROTINA);kiProx();},rodada:kiOrdem}
+];
+const KI_CAT_COR={'Letras e palavras':'#ec4899','Números e contas':'#3b82f6','Raciocínio':'#8b5cf6','Natureza e mundo':'#16a34a','Cidadania e dia a dia':'#f97316'};
+
+/* ---------- motor ---------- */
+let ki={},kiTimer=null;
+function kiEstrelas(){try{return JSON.parse(localStorage.getItem('ki_est')||'{}');}catch(e){return {};}}
+function kiHub(){
+  clearInterval(kiTimer);ki={};try{speechSynthesis.cancel();}catch(e){}
+  $('#ki-tela').style.display='none';$('#ki-hub').style.display='';
+  const est=kiEstrelas(),cats=[...new Set(KI_JOGOS.map(j=>j.cat))];let n=0;
+  $('#ki-lista').innerHTML=cats.map(c=>`<div class="ki-cat" style="--c:${KI_CAT_COR[c]}"><h3>${c}</h3><div class="ki-grade">${KI_JOGOS.filter(j=>j.cat===c).map(j=>
+    `<button class="ki-card" data-id="${j.id}" style="--c:${KI_COR[n++%8]}">${est[j.id]?`<span class="est">${'⭐'.repeat(est[j.id])}</span>`:''}<span class="e" style="animation-delay:-${(n%5)*.6}s">${j.ic}</span><b>${j.nome}</b><small>${j.idade}</small></button>`).join('')}</div></div>`).join('');
+}
+function kiAbre(id){
+  const j=KI_JOGOS.find(x=>x.id===id);if(!j)return;clearInterval(kiTimer);
+  ki={j,rod:0,ac:0,tot:j.tempo?0:(j.rodadas||10),trava:false};
+  $('#ki-hub').style.display='none';$('#ki-tela').style.display='';
+  $('#ki-tela').style.setProperty('--kc',KI_CAT_COR[j.cat]);$('#ki-tit').textContent=j.ic+' '+j.nome;
+  kiPlacar();window.scrollTo(0,0);
+  if(j.tempo){ki.fim=Date.now()+j.tempo*1000;kiTimer=setInterval(()=>{if(atual!=='infantil'){clearInterval(kiTimer);return;}const r=Math.max(0,Math.ceil((ki.fim-Date.now())/1000));$('#ki-placar').textContent=`⏱️ ${r}s · ✅ ${ki.ac}`;$('#ki-prog').style.width=(100-r/j.tempo*100)+'%';if(!r){clearInterval(kiTimer);kiFim();}},250);}
+  (j.inicio||kiProx)();
+}
+function kiPlacar(){const j=ki.j;if(!j)return;$('#ki-placar').textContent=j.tempo?`⏱️ ${j.tempo}s · ✅ ${ki.ac}`:j.pontos?`⭐ ${ki.ac}`:`⭐ ${ki.ac} / ${ki.tot}`;
+  if(!j.tempo)$('#ki-prog').style.width=(j.pontos?0:ki.rod/ki.tot*100)+'%';}
+function kiProx(){
+  const j=ki.j;if(!j||ki.acabou)return;if(!j.tempo&&!j.pontos&&ki.rod>=ki.tot)return kiFim();
+  ki.rod++;ki.trava=false;ki.errou=false;kiPlacar();
+  if(j.rodada)j.rodada();else kiQuiz(j.gera());
+}
+function kiQuiz(q){
+  ki.q=q;
+  $('#ki-area').innerHTML=`<p class="ki-perg">${q.txt} <button class="ki-ouvir" id="ki-ouvir" aria-label="Ouvir">🔊</button></p>${q.vis?`<div class="ki-vis">${q.vis}</div>`:''}
+   <div class="ki-ops ${q.grande?'grande':''}">${q.ops.map((o,i)=>`<button class="ki-op" data-i="${i}" style="--c:${q.cores?q.cores[i]:KI_COR[(i*3+ki.rod)%8]}">${o}</button>`).join('')}</div><p class="ki-fb" id="ki-fb"></p>`;
+  const fala=()=>kiFala(q.fala||q.txt);if(!ki.j.tempo)fala();$('#ki-ouvir').onclick=fala;
+  $('#ki-area').querySelectorAll('.ki-op').forEach(b=>b.onclick=()=>{if(ki.trava)return;
+    if(+b.dataset.i===q.certa){b.classList.add('certo');kiAcerto(q.depois);}else{b.classList.add('errado');b.disabled=true;kiErro();}});
+}
+function kiAcerto(extra){
+  ki.trava=true;if(!ki.errou)ki.ac++;kiPlacar();kiSom('ok');
+  const el=kiP(KI_ELOGIO),fb=$('#ki-fb');if(fb){fb.className='ki-fb ok';fb.innerHTML='🎉 '+el+(extra?'<br><small>'+extra+'</small>':'');}
+  if(!ki.j.tempo){kiFala(el+(extra?' '+extra:''));kiConfete(10);}
+  const r=ki.rod;setTimeout(()=>{if(ki.j&&ki.rod===r)kiProx();},ki.j.tempo?450:extra?2600:1500);
+}
+function kiErro(txt){
+  ki.errou=true;kiSom('erro');const t=txt||kiP(KI_ANIMO),fb=$('#ki-fb');if(fb){fb.className='ki-fb erro';fb.textContent='💪 '+t;}
+  if(!ki.j.tempo)kiFala(t);
+}
+function kiFim(){
+  const j=ki.j;if(!j||ki.acabou)return;ki.acabou=true;clearInterval(kiTimer);
+  const pts=ki.ac,est=j.tempo?(pts>=15?3:pts>=8?2:1):j.pontos?(pts>=8?3:pts>=5?2:1):(pts/ki.tot>=.9?3:pts/ki.tot>=.6?2:1);
+  const e=kiEstrelas();if(!(e[j.id]>=est)){e[j.id]=est;try{localStorage.setItem('ki_est',JSON.stringify(e));}catch(x){}}
+  try{if(typeof ganhou==='function')ganhou('infantil',{pontos:pts});}catch(x){}
+  const msgs={3:'Incrível! Você é um craque! 🏆',2:'Muito bem! Continue treinando! 🌟',1:'Boa! Jogue de novo para ganhar mais estrelas! 💪'};
+  $('#ki-prog').style.width='100%';
+  $('#ki-area').innerHTML=`<div class="ki-fim"><div class="estrelas">${[1,2,3].map(i=>`<span class="${i>est?'apagada':''}" style="animation-delay:${i*.25}s">⭐</span>`).join('')}</div>
+   <h3>${msgs[est]}</h3><p>${j.tempo?`Você acertou <b>${pts}</b> continhas!`:j.pontos?`Você lembrou uma sequência de <b>${pts}</b> cores!`:`Você acertou <b>${pts}</b> de <b>${ki.tot}</b> de primeira!`}</p>
+   <div class="bts"><button id="ki-denovo">🔁 Jogar de novo</button><button id="ki-outro">🎮 Outros jogos</button></div></div>`;
+  kiSom('fim');kiConfete(40);kiFala(msgs[est]);
+  $('#ki-denovo').onclick=()=>kiAbre(j.id);$('#ki-outro').onclick=kiHub;
+}
+
+/* ---------- jogos especiais ---------- */
+function kiMontar(e,partes,extras,palavra,titulo){
+  ki.partes=partes;ki.pos=0;ki.errou=false;
+  const pecas=kiEmb([...partes.map((p,i)=>({p,i})),...extras.map(p=>({p,i:-1}))]);
+  $('#ki-area').innerHTML=`<p class="ki-perg">${titulo} <button class="ki-ouvir" id="ki-ouvir">🔊</button></p><div class="ki-vis"><div class="ki-emo">${e}</div></div>
+   <div class="ki-slots">${partes.map(()=>'<div class="ki-slot"></div>').join('')}</div>
+   <div class="ki-pecas">${pecas.map((x,k)=>`<button class="ki-peca" data-p="${x.p}" style="--c:${KI_COR[k%8]}">${x.p}</button>`).join('')}</div><p class="ki-fb" id="ki-fb"></p>`;
+  const fala=()=>kiFala(palavra.toLowerCase());fala();$('#ki-ouvir').onclick=fala;
+  $('#ki-area').querySelector('.ki-pecas').onclick=ev=>{const b=ev.target.closest('.ki-peca');if(!b||ki.trava||b.classList.contains('usada'))return;
+    if(b.dataset.p===ki.partes[ki.pos]){const s=$('#ki-area').querySelectorAll('.ki-slot')[ki.pos];s.textContent=b.dataset.p;s.classList.add('cheio');b.classList.add('usada');ki.pos++;kiSom('clique');
+      if(ki.pos===ki.partes.length)kiAcerto(palavra);}
+    else{b.classList.remove('errado');void b.offsetWidth;b.classList.add('errado');kiErro();}};
+}
+function kiRelogio(h,m){
+  const p=(a,r)=>[60+r*Math.sin(a),60-r*Math.cos(a)].map(v=>v.toFixed(1)),ah=((h%12)+m/60)*Math.PI/6,am=m*Math.PI/30,[hx,hy]=p(ah,28),[mx,my]=p(am,42);
+  let nums='';for(let i=1;i<=12;i++){const[x,y]=p(i*Math.PI/6,45);nums+=`<text x="${x}" y="${(+y+4).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">${i}</text>`;}
+  return `<svg viewBox="0 0 120 120" width="220" height="220" role="img" aria-label="relógio"><circle cx="60" cy="60" r="56" fill="#fff" stroke="#f59e0b" stroke-width="6"/>${nums}
+   <line x1="60" y1="60" x2="${hx}" y2="${hy}" stroke="#1e293b" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="60" x2="${mx}" y2="${my}" stroke="#ef4444" stroke-width="3.5" stroke-linecap="round"/><circle cx="60" cy="60" r="4" fill="#1e293b"/></svg>
+   <div style="font-size:15px">Ponteiro <b>preto</b> curto: horas · ponteiro <b style="color:#ef4444">vermelho</b> comprido: minutos</div>`;
+}
+function kiPizza(d,k){
+  let s='';for(let i=0;i<d;i++){const a0=i/d*2*Math.PI-Math.PI/2,a1=(i+1)/d*2*Math.PI-Math.PI/2,x0=60+50*Math.cos(a0),y0=60+50*Math.sin(a0),x1=60+50*Math.cos(a1),y1=60+50*Math.sin(a1);
+    const cx=60+30*Math.cos((a0+a1)/2),cy=60+30*Math.sin((a0+a1)/2);
+    s+=`<path d="M60,60 L${x0.toFixed(1)},${y0.toFixed(1)} A50,50 0 0 1 ${x1.toFixed(1)},${y1.toFixed(1)} Z" fill="${i<k?'#f97316':'#fde68a'}" stroke="#92400e" stroke-width="2"/>${i<k?`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${d>4?4:6}" fill="#b91c1c"/>`:''}`;}
+  return `<svg viewBox="0 0 120 120" width="220" height="220"><circle cx="60" cy="60" r="56" fill="#d97706"/>${s}</svg>`;
+}
+/* Genius */
+function kiGenius(){
+  const C=[['#22c55e',392,'🐸'],['#ef4444',330,'🍎'],['#eab308',262,'🌟'],['#3b82f6',196,'🐳']];
+  ki.seq=[];ki.vez=0;
+  $('#ki-area').innerHTML=`<p class="ki-perg" id="ki-gm">Olhe e repita a sequência!</p><div class="ki-genius">${C.map((c,i)=>`<button class="ki-gb" data-i="${i}" style="background:${c[0]}">${c[2]}</button>`).join('')}</div>
+   <div class="ki-escolha"><button style="--c:#22c55e" id="ki-gcomeca">▶️ Começar</button></div><p class="ki-fb" id="ki-fb"></p>`;
+  kiFala('Olhe as cores piscando e repita a sequência!');
+  const bs=[...$('#ki-area').querySelectorAll('.ki-gb')],acende=(i,t=420)=>{bs[i].classList.add('on');kiTom(C[i][1],t/1000);setTimeout(()=>bs[i].classList.remove('on'),t-60);};
+  const mostra=()=>{ki.trava=true;$('#ki-gm').textContent='👀 Olhe bem...';const vel=Math.max(300,650-ki.seq.length*25);
+    ki.seq.forEach((c,k)=>setTimeout(()=>acende(c,vel),600+k*vel*1.25));setTimeout(()=>{ki.trava=false;ki.vez=0;$('#ki-gm').textContent='👆 Sua vez!';},600+ki.seq.length*vel*1.25);};
+  const nova=()=>{ki.seq.push(kiR(4));mostra();};
+  ki.gNova=nova;
+  $('#ki-gcomeca').onclick=ev=>{ev.target.parentNode.remove();nova();};
+  $('#ki-area').querySelector('.ki-genius').onclick=ev=>{const b=ev.target.closest('.ki-gb');if(!b||ki.trava||!ki.seq.length)return;const i=+b.dataset.i;acende(i,260);
+    if(i!==ki.seq[ki.vez]){ki.trava=true;kiSom('erro');$('#ki-gm').textContent='💥 Errou a cor!';setTimeout(kiFim,900);return;}
+    ki.vez++;if(ki.vez===ki.seq.length){ki.ac=ki.seq.length;kiPlacar();ki.trava=true;$('#ki-fb').className='ki-fb ok';$('#ki-fb').textContent='🎉 '+kiP(KI_ELOGIO);setTimeout(nova,700);}};
+}
+/* Labirinto */
+function kiLabirinto(){
+  const n=3+ki.rod,W=2*n+1,g=[...Array(W)].map(()=>Array(W).fill(1)),pilha=[[0,0]],vis=new Set(['0,0']);g[1][1]=0;
+  while(pilha.length){const[r,c]=pilha[pilha.length-1],viz=kiEmb([[0,1],[1,0],[0,-1],[-1,0]]).map(([dr,dc])=>[r+dr,c+dc]).filter(([a,b])=>a>=0&&b>=0&&a<n&&b<n&&!vis.has(a+','+b));
+    if(!viz.length){pilha.pop();continue;}const[a,b]=viz[0];vis.add(a+','+b);g[2*a+1][2*b+1]=0;g[r+a+1][c+b+1]=0;pilha.push([a,b]);}
+  ki.lab={g,W,p:[1,1],fim:[W-2,W-2],bicho:kiP(['🐭','🐰','🐶','🐱','🐼']),meta:kiP(['🧀','🥕','🦴','🐟','🎋'])};
+  if(ki.lab.bicho==='🐰')ki.lab.meta='🥕';else if(ki.lab.bicho==='🐶')ki.lab.meta='🦴';else if(ki.lab.bicho==='🐱')ki.lab.meta='🐟';else if(ki.lab.bicho==='🐼')ki.lab.meta='🎋';else ki.lab.meta='🧀';
+  $('#ki-area').innerHTML=`<p class="ki-perg">Leve o ${ki.lab.bicho} até o ${ki.lab.meta}!</p><div class="ki-lab" id="ki-lab" style="grid-template-columns:repeat(${W},1fr)"></div>
+   <div class="ki-setas"><button data-d="c">⬆️</button><button data-d="e">⬅️</button><button data-d="b">⬇️</button><button data-d="d">➡️</button></div><p class="ki-fb" id="ki-fb"></p>`;
+  kiFala('Leve o bichinho até a comida!');kiLabDesenha();
+  $('#ki-area').querySelector('.ki-setas').onclick=ev=>{const b=ev.target.closest('[data-d]');if(b)kiLabAnda(b.dataset.d);};
+  let t0=null;const L=$('#ki-lab');L.ontouchstart=ev=>{t0=[ev.touches[0].clientX,ev.touches[0].clientY];};
+  L.ontouchend=ev=>{if(!t0)return;const dx=ev.changedTouches[0].clientX-t0[0],dy=ev.changedTouches[0].clientY-t0[1];t0=null;if(Math.max(Math.abs(dx),Math.abs(dy))<20)return;
+    kiLabAnda(Math.abs(dx)>Math.abs(dy)?(dx>0?'d':'e'):(dy>0?'b':'c'));};
+}
+function kiLabDesenha(){const L=ki.lab,fs=Math.max(10,Math.min(30,Math.min(440,innerWidth*.92)/L.W*.75));
+  $('#ki-lab').innerHTML=L.g.map((l,r)=>l.map((v,c)=>`<div class="${v?'p':'c'}" style="font-size:${fs}px">${r===L.p[0]&&c===L.p[1]?L.bicho:r===L.fim[0]&&c===L.fim[1]?L.meta:''}</div>`).join('')).join('');}
+function kiLabAnda(d){const L=ki.lab;if(!L||ki.trava)return;const[dr,dc]={c:[-1,0],b:[1,0],e:[0,-1],d:[0,1]}[d];
+  let[r,c]=L.p;if(L.g[r+dr][c+dc])return;
+  while(!L.g[r+dr][c+dc]){r+=dr;c+=dc;if(r===L.fim[0]&&c===L.fim[1])break;const lados=dr?[[0,1],[0,-1]]:[[1,0],[-1,0]];if(lados.some(([a,b])=>!L.g[r+a][c+b]))break;}
+  L.p=[r,c];kiTom(600,.06);kiLabDesenha();if(r===L.fim[0]&&c===L.fim[1])kiAcerto();}
+function kiLabTecla(e){const d={ArrowUp:'c',ArrowDown:'b',ArrowLeft:'e',ArrowRight:'d'}[e.key];if(d){e.preventDefault();kiLabAnda(d);}}
+/* Sudoku 4x4 */
+function kiSudoku(){
+  const F=kiEmb(['🍎','🍌','🍇','🍓','🍊','🍉']).slice(0,4);let b=[[0,1,2,3],[2,3,0,1],[1,0,3,2],[3,2,1,0]];
+  if(Math.random()<.5)b=[b[1],b[0],b[2],b[3]];if(Math.random()<.5)b=[b[0],b[1],b[3],b[2]];if(Math.random()<.5)b=[b[2],b[3],b[0],b[1]];
+  if(Math.random()<.5)b=b.map(l=>[l[1],l[0],l[2],l[3]]);if(Math.random()<.5)b=b.map(l=>[l[0],l[1],l[3],l[2]]);
+  const sol=b.flat(),vaz=new Set(kiEmb([...Array(16).keys()]).slice(0,4+ki.rod*2));ki.sd={sol,F,v:sol.map((x,i)=>vaz.has(i)?-1:x),sel:-1,vaz};
+  $('#ki-area').innerHTML=`<p class="ki-perg">Cada fruta aparece uma vez em cada linha, coluna e quadrado!</p><div class="ki-sd" id="ki-sd"></div>
+   <div class="ki-escolha" id="ki-sdf">${F.map((f,i)=>`<button data-f="${i}" style="--c:${KI_COR[(i*2+1)%8]};font-size:36px">${f}</button>`).join('')}</div><p class="ki-fb" id="ki-fb">Toque num quadradinho vazio e depois numa fruta.</p>`;
+  kiFala('Cada fruta aparece uma vez em cada linha, coluna e quadrado!');kiSdDesenha();
+  $('#ki-sd').onclick=ev=>{const c=ev.target.closest('[data-c]');if(!c)return;const i=+c.dataset.c;if(ki.sd.v[i]<0){ki.sd.sel=i;kiSdDesenha();}};
+  $('#ki-sdf').onclick=ev=>{const b=ev.target.closest('[data-f]');if(!b||ki.sd.sel<0||ki.trava)return;const s=ki.sd,i=s.sel,f=+b.dataset.f;
+    if(s.sol[i]===f){s.v[i]=f;s.sel=s.v.indexOf(-1);kiSom('clique');kiSdDesenha();if(!s.v.includes(-1))kiAcerto();}
+    else{kiErro('Essa fruta já está na linha, na coluna ou no quadrado!');const el=$('#ki-sd').children[i];el.classList.remove('errado');void el.offsetWidth;el.classList.add('errado');}};
+}
+function kiSdDesenha(){const s=ki.sd;$('#ki-sd').innerHTML=s.v.map((x,i)=>`<div data-c="${i}" class="${!s.vaz.has(i)?'fixo':''} ${i===s.sel?'sel':''}">${x<0?'':s.F[x]}</div>`).join('');}
+/* Robô */
+function kiRobo(){
+  const n=ki.rod<=3?5:6;let tent=0,lv;
+  do{const pedras=new Set(),cel=kiEmb([...Array(n*n).keys()]),ini=cel[0],alvo=cel[1];cel.slice(2,2+3+ki.rod).forEach(x=>pedras.add(x));
+    const dist=new Map([[ini,0]]),fila=[ini];while(fila.length){const x=fila.shift(),r=Math.floor(x/n),c=x%n;
+      [[r-1,c],[r+1,c],[r,c-1],[r,c+1]].forEach(([a,b])=>{const y=a*n+b;if(a>=0&&b>=0&&a<n&&b<n&&!pedras.has(y)&&!dist.has(y)){dist.set(y,dist.get(x)+1);fila.push(y);}});}
+    const d=dist.get(alvo);if(d&&d>=1+ki.rod&&d<=3+ki.rod*2)lv={n,ini,alvo,pedras,d};}while(!lv&&++tent<500);
+  if(!lv)lv={n,ini:0,alvo:n*n-1,pedras:new Set(),d:2*n-2};
+  ki.rb={...lv,pos:lv.ini,prog:[],rodando:false};
+  $('#ki-area').innerHTML=`<p class="ki-perg">Monte o caminho para o 🤖 chegar na ⭐!</p><div class="ki-robo" id="ki-rg" style="grid-template-columns:repeat(${n},1fr)"></div>
+   <div class="ki-prog-robo" id="ki-rp"></div>
+   <div class="ki-cmds"><button data-m="c">⬆️</button><button data-m="e">⬅️</button><button data-m="b">⬇️</button><button data-m="d">➡️</button><button class="apaga" data-m="x">⌫</button><button class="vai" data-m="go">▶️ Vai!</button></div>
+   <p class="ki-fb" id="ki-fb">O robô anda um quadradinho por seta. Desvie das pedras 🪨!</p>`;
+  kiFala('Monte o caminho com as setas para o robô chegar na estrela. Depois aperte vai!');kiRbDesenha();
+  $('#ki-area').querySelector('.ki-cmds').onclick=ev=>{const b=ev.target.closest('[data-m]');if(!b||ki.rb.rodando||ki.trava)return;const m=b.dataset.m,R=ki.rb;
+    if(m==='x')R.prog.pop();else if(m==='go'){if(R.prog.length)kiRbRoda();return;}else if(R.prog.length<16){R.prog.push(m);kiSom('clique');}kiRbDesenha();};
+}
+function kiRbDesenha(ag=-1){const R=ki.rb,A={c:'⬆️',b:'⬇️',e:'⬅️',d:'➡️'};
+  $('#ki-rg').innerHTML=[...Array(R.n*R.n).keys()].map(i=>`<div>${i===R.pos?'🤖':i===R.alvo?'⭐':R.pedras.has(i)?'🪨':''}</div>`).join('');
+  $('#ki-rp').innerHTML=R.prog.length?R.prog.map((m,i)=>`<span class="${i===ag?'agora':''}">${A[m]}</span>`).join(''):'<small style="opacity:.6">Seu programa aparece aqui</small>';}
+function kiRbRoda(){const R=ki.rb;R.rodando=true;R.pos=R.ini;let i=0;
+  const passo=()=>{if(!ki.rb||ki.rb!==R)return;if(i>=R.prog.length){R.rodando=false;kiErro('O robô não chegou na estrela. Arrume o caminho!');R.pos=R.ini;kiRbDesenha();return;}
+    const m=R.prog[i],r=Math.floor(R.pos/R.n),c=R.pos%R.n,[a,b]={c:[r-1,c],b:[r+1,c],e:[r,c-1],d:[r,c+1]}[m];
+    if(a<0||b<0||a>=R.n||b>=R.n||R.pedras.has(a*R.n+b)){R.rodando=false;kiRbDesenha(i);kiErro('💥 Ops! O robô bateu. Arrume o caminho!');setTimeout(()=>{if(ki.rb===R){R.pos=R.ini;kiRbDesenha();}},900);return;}
+    R.pos=a*R.n+b;kiTom(500+i*30,.08);kiRbDesenha(i);i++;
+    if(R.pos===R.alvo){R.rodando=false;kiAcerto();return;}setTimeout(passo,380);};
+  setTimeout(passo,200);}
+/* Mapa */
+function kiMapa(){
+  const u=ki.ufs[ki.rod-1],cel=Array(64).fill(null);KI_UF.forEach(x=>cel[x[6]*8+x[5]]=x);ki.uf=u;
+  $('#ki-area').innerHTML=`<p class="ki-perg">Toque no estado: <b>${u[1]}</b> <button class="ki-ouvir" id="ki-ouvir">🔊</button></p>
+   <div class="ki-mapa">${cel.map(x=>x?`<button class="ki-uf" data-uf="${x[0]}" title="${x[1]}" style="background:${KI_REG[x[4]][1]}">${x[0]}</button>`:'<span></span>').join('')}</div>
+   <div class="ki-legenda">${Object.values(KI_REG).map(r=>`<span style="background:${r[1]}">${r[0]}</span>`).join('')}</div>
+   <p class="ki-fb" id="ki-fb"></p><p class="ki-nota-aviso">Mapa simplificado: cada quadradinho é um estado, mais ou menos no lugar onde fica.</p>`;
+  const fala=()=>kiFala('Toque no estado: '+u[1]);fala();$('#ki-ouvir').onclick=fala;
+  $('#ki-area').querySelector('.ki-mapa').onclick=ev=>{const b=ev.target.closest('[data-uf]');if(!b||ki.trava)return;
+    if(b.dataset.uf===u[0]){b.classList.add('feito');kiAcerto(`${u[1]} fica na região ${KI_REG[u[4]][0]}. A capital é ${u[3]}.`);}
+    else{const o=KI_UF.find(x=>x[0]===b.dataset.uf);b.classList.remove('errado');void b.offsetWidth;b.classList.add('errado');kiErro(`Esse é ${o[1]}. Tente de novo!`);}};
+}
+/* Ordenar rotina */
+function kiOrdem(){
+  const[t,passos]=ki.fila[(ki.rod-1)%ki.fila.length];ki.ord={passos,pos:0};
+  $('#ki-area').innerHTML=`<p class="ki-perg">Toque na ordem certa: <b>${t}</b> <button class="ki-ouvir" id="ki-ouvir">🔊</button></p>
+   <div class="ki-ordem">${kiEmb(passos.map((p,i)=>({p,i}))).map((x,k)=>`<button class="ki-passo" data-i="${x.i}" style="--c:${KI_COR[(k*3+ki.rod)%8]}"><span class="n">?</span><span style="font-size:32px">${x.p[0]}</span>${x.p[1]}</button>`).join('')}</div><p class="ki-fb" id="ki-fb"></p>`;
+  const fala=()=>kiFala('Toque na ordem certa: '+t);fala();$('#ki-ouvir').onclick=fala;
+  $('#ki-area').querySelector('.ki-ordem').onclick=ev=>{const b=ev.target.closest('.ki-passo');if(!b||ki.trava||b.classList.contains('feito'))return;
+    if(+b.dataset.i===ki.ord.pos){ki.ord.pos++;b.classList.add('feito');b.querySelector('.n').textContent=ki.ord.pos;kiSom('clique');kiFala(ki.ord.passos[ki.ord.pos-1][1]);
+      if(ki.ord.pos===passos.length)setTimeout(()=>kiAcerto(),600);}
+    else{b.classList.remove('errado');void b.offsetWidth;b.classList.add('errado');kiErro('Esse passo vem depois. Pense no que vem primeiro!');}};
+}
+/* ---------- ligação com a página ---------- */
+function kiInicia(){
+  $('#ki-volta').onclick=kiHub;
+  $('#ki-som').onclick=()=>{kiVoz=!kiVoz;$('#ki-som').textContent=kiVoz?'🔊':'🔇';if(!kiVoz)try{speechSynthesis.cancel();}catch(e){}};
+  $('#ki-lista').onclick=ev=>{const b=ev.target.closest('[data-id]');if(b)kiAbre(b.dataset.id);};
+  $('#ki-coruja').onclick=()=>kiFala('Oi! Eu sou a Sabi, a corujinha. Escolha um jogo e vamos aprender brincando!');
+  document.addEventListener('keydown',e=>{if(atual==='infantil'&&ki.j&&ki.j.tecla&&e.target.tagName!=='INPUT')ki.j.tecla(e);});
+  try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{kiVozPt=null;};}catch(e){}
+  kiHub();
+}
+
+const INIT={infantil:kiInicia,velha:jvNovo,memoria:jmNovo,reversi:rvNovo,lig4:l4Novo,mancala:mcNovo,batalhanaval:bnNovo,escape:esNovo,herois:()=>hrNovo(0),domino:doNovo,trilha:trNovo,dama:dmNovo,xadrez:xzNovo,cacapalavras:wsNovo,cruzadinha:cwNovo,sudoku:sdNovo,criptograma:crNovo,embaralhadas:emNovo,labirinto:lbNovo,quiz:qzNovo,mapa:mpNovo};
 addEventListener('hashchange',rota);
 contaIniciar();
 rota();
