@@ -3519,11 +3519,21 @@ function kiOutros(lista,certo,n,f=x=>x){return kiEmb(lista.filter(x=>f(x)!==f(ce
 
 /* ---------- voz, sons e festa ---------- */
 let kiVoz=true,kiAC=null,kiVozPt=null;
+/* escolhe uma voz feminina e suave em português do Brasil (evita vozes masculinas e as vozes "engraçadas" do Mac) */
+const KI_VOZ_BOA=['luciana','francisca','thalita','leila','yara','manuela','brenda','giovanna','elza','vitória','vitoria','maria','google português','google portugues','camila','fernanda','raquel','helena','letícia','leticia','sandy','shelley','flo'];
+const KI_VOZ_RUIM=['eddy','grandpa','grandma','reed','rocko','daniel','felipe','antonio','antônio','donato','fabio','fábio','humberto','julio','júlio','nicolau','valerio','valério','bad news','bahh','bells','boing','bubbles','cellos','good news','jester','organ','superstar','trinoids','whisper','wobble','zarvox','albert','fred','junior','ralph','kathy','male','masculin'];
+function kiEscolheVoz(){
+  let vs=[];try{vs=speechSynthesis.getVoices();}catch(e){}
+  const br=vs.filter(v=>/^pt[-_]BR/i.test(v.lang)),pt=br.length?br:vs.filter(v=>/^pt/i.test(v.lang));if(!pt.length)return null;
+  const nota=v=>{const n=v.name.toLowerCase();if(KI_VOZ_RUIM.some(x=>n.includes(x)))return -10;const i=KI_VOZ_BOA.findIndex(x=>n.includes(x));
+    return (i<0?0:30-i)+(/natural|neural|premium|enhanced|aprimorad/.test(n)?5:0)+(/female|feminin/.test(n)?8:0);};
+  return pt.slice().sort((a,b)=>nota(b)-nota(a))[0];
+}
 function kiFala(t){
   try{if(!kiVoz||!window.speechSynthesis)return;speechSynthesis.cancel();
     const u=new SpeechSynthesisUtterance(kiTxt(t).replace(/[\u{1F000}-\u{1FFFF}←-⯿️‍]/gu,'').replace(/_+/g,' '));
-    u.lang='pt-BR';u.rate=.92;u.pitch=1.15;
-    if(!kiVozPt)kiVozPt=speechSynthesis.getVoices().find(v=>/pt[-_]BR/i.test(v.lang))||null;if(kiVozPt)u.voice=kiVozPt;
+    u.lang='pt-BR';u.rate=.9;u.pitch=1.08;
+    if(!kiVozPt)kiVozPt=kiEscolheVoz();if(kiVozPt)u.voice=kiVozPt;
     speechSynthesis.speak(u);}catch(e){}
 }
 function kiTom(f,dur=.2,tipo='triangle',at=0){
