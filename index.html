@@ -2576,6 +2576,10 @@ let dom={};
 function doNovo(){
   const todas=[];for(let a=0;a<=6;a++)for(let b=a;b<=6;b++)todas.push([a,b]);
   shuffle(todas);
+  if(ajuda()){   // modo ajuda: você recebe 7 das 16 peças mais leves; o computador fica com mais pontos na mão
+    const lev=todas.slice().sort((x,y)=>(x[0]+x[1])-(y[0]+y[1])).slice(0,16);shuffle(lev);const eu=lev.slice(0,7);
+    const resto=shuffle(todas.filter(p=>!eu.includes(p)));todas.length=0;todas.push(...eu,...resto);
+  }
   dom={eu:todas.slice(0,7),pc:todas.slice(7,14),monte:todas.slice(14),mesa:[],fim:false,passes:0,pcNao:new Set(),pcNaoEu:new Set(),escolha:null,dica:null};
   // começa quem tem o maior duplo (ou a peça mais alta), jogando essa peça
   let quem=null,peca=null;
@@ -2631,20 +2635,45 @@ function doEuJoga(i,l){
   if(!dom.eu.length)return doFimMao('eu');
   doDesenha();msg('#do-msg','Vez do computador…');setTimeout(doPC,600);
 }
+/* modo ajuda: o computador nunca bate, guarda peças pesadas e, se você estiver travado, abre o jogo para você */
+function doPCAjuda(){
+  let compras=0;const pontas=()=>doPontas(),serveEu=()=>dom.eu.some(p=>doLados(p).length);
+  const ops=()=>{const r=[];dom.pc.forEach((p,i)=>doLados(p).forEach(l=>r.push({i,l,p})));return r;};
+  const compraInutil=()=>{const[e,d]=pontas(),j=dom.monte.findIndex(p=>p[0]!==e&&p[1]!==e&&p[0]!==d&&p[1]!==d);dom.pc.push(dom.monte.splice(j>=0?j:dom.monte.length-1,1)[0]);compras++;};
+  const passa=()=>{dom.passes++;doDesenha();if(dom.passes>=2&&!serveEu()&&!dom.monte.length)return doTrancou();
+    msg('#do-msg',`O computador${compras?` comprou ${compras} e`:''} passou a vez. Sua vez.`);};
+  let o=ops();
+  while(!o.length&&dom.monte.length){compraInutil();o=ops();}
+  if(!o.length)return passa();
+  // candidatas: não pode bater
+  let c=dom.pc.length>1?o:[];
+  const euTravado=!serveEu()&&!dom.monte.length;
+  if(!euTravado&&dom.pc.length<=3)c=[];                 // guarda peças enquanto você ainda tem jogada
+  if(!c.length){if(dom.monte.length)compraInutil();return passa();}
+  // prefere a jogada que deixa você com peça para jogar; depois, a peça mais leve
+  const nota=m=>{const t=dom.mesa.slice();doPoe(m.p,m.l);const ok=serveEu();dom.mesa=t;return (ok?100:0)-(m.p[0]+m.p[1]);};
+  const m=c.map(x=>({...x,v:nota(x)})).sort((a,b)=>b.v-a.v)[0];
+  dom.pc.splice(m.i,1);doPoe(m.p,m.l);dom.passes=0;dom.dica=null;
+  doDesenha();msg('#do-msg',`O computador${compras?` comprou ${compras} peça(s) e`:''} jogou ${m.p[0]}|${m.p[1]}. Sua vez.`);
+}
 function doPC(){
   if(dom.fim)return;
+  if(ajuda())return doPCAjuda();
   const nv=$('#do-dif').value;let compras=0;
   const ops=()=>{const r=[];dom.pc.forEach((p,i)=>doLados(p).forEach(l=>r.push({i,l,p})));return r;};
   let o=ops();
   if(!o.length){const[e,d]=doPontas();dom.pcNaoEu.add(e);dom.pcNaoEu.add(d);}
-  while(!o.length&&dom.monte.length){dom.pc.push(dom.monte.pop());compras++;o=ops();}
+  while(!o.length&&dom.monte.length){let k=dom.monte.length-1;
+    if(ajuda()){const[e,d]=doPontas(),j=dom.monte.findIndex(p=>p[0]!==e&&p[1]!==e&&p[0]!==d&&p[1]!==d);if(j>=0)k=j;}   // modo ajuda: compra o que não serve
+    dom.pc.push(dom.monte.splice(k,1)[0]);compras++;o=ops();}
   if(!o.length){
     dom.passes++;doDesenha();
     if(dom.passes>=2)return doTrancou();
     msg('#do-msg',`O computador${compras?` comprou ${compras} e`:''} passou a vez. Sua vez.`);return;
   }
   let m;
-  if(nv==='facil')m=o[rnd(o.length)];
+  if(ajuda()&&o.length>1&&dom.pc.length>1)m=o.sort((a,b)=>(a.p[0]+a.p[1])-(b.p[0]+b.p[1]))[0];   // modo ajuda: joga a pior peça
+  else if(nv==='facil')m=o[rnd(o.length)];
   else if(nv==='medio')m=o.sort((a,b)=>(b.p[0]+b.p[1])-(a.p[0]+a.p[1]))[0];
   else m=o.map(x=>({...x,v:doNota(x.p,x.l,dom.pc,dom.pcNao)})).sort((a,b)=>b.v-a.v)[0];
   dom.pc.splice(m.i,1);doPoe(m.p,m.l);dom.passes=0;dom.dica=null;
@@ -2660,7 +2689,7 @@ $('#do-mao').onclick=e=>{
 };
 $('#do-esq').onclick=()=>dom.escolha!=null&&doEuJoga(dom.escolha,'e');
 $('#do-dir').onclick=()=>dom.escolha!=null&&doEuJoga(dom.escolha,'d');
-$('#do-comprar').onclick=()=>{if(!dom.monte.length)return;{const[e,d]=doPontas();dom.pcNao.add(e);dom.pcNao.add(d);}dom.eu.push(dom.monte.pop());dom.dica=null;doDesenha();msg('#do-msg','Você comprou uma peça.');};
+$('#do-comprar').onclick=()=>{if(!dom.monte.length)return;{const[e,d]=doPontas();dom.pcNao.add(e);dom.pcNao.add(d);}let k=dom.monte.length-1;if(ajuda()){const j=dom.monte.findIndex(p=>doLados(p).length);if(j>=0)k=j;}dom.eu.push(dom.monte.splice(k,1)[0]);dom.dica=null;doDesenha();msg('#do-msg','Você comprou uma peça.');};
 $('#do-passar').onclick=()=>{
   const[e,d]=doPontas();dom.pcNao.add(e);dom.pcNao.add(d);dom.passes++;
   if(dom.passes>=2)return doTrancou();
@@ -2703,6 +2732,7 @@ function trBusca(s,prof,a,be){
   if(trPerdeu(s))return -100000-prof;if(!prof)return trAvalia(s);
   for(const m of trLegais(s)){const v=-trBusca(trFaz(s,m),prof-1,-be,-a);if(v>a)a=v;if(a>=be)break;}return a;
 }
+function trPior(s,prof){let mel=null,mv=Infinity;for(const m of shuffle(trLegais(s))){const v=-trBusca(trFaz(s,m),prof-1,-Infinity,Infinity);if(v<mv){mv=v;mel=m;}}return mel;}
 function trMelhor(s,prof,ruido=0){let mel=null,mv=-Infinity;for(const m of shuffle(trLegais(s))){const v=-trBusca(trFaz(s,m),prof-1,-Infinity,Infinity)+Math.random()*ruido;if(v>mv){mv=v;mel=m;}}return mel;}
 let tr={};
 function trNovo(){tr={s:{b:Array(24).fill(0),mao:{1:9,'-1':9},vez:1},sel:-1,pend:null,fim:false,lances:0,dica:null};trInstr();trDesenha();}
@@ -2712,7 +2742,7 @@ function trInstr(t){
 }
 function trDesenha(){
   const s=tr.s,L=v=>40+v*60,ms=s.vez===1&&!tr.fim?trLegais(s):[];
-  if(ajuda()&&s.vez===1&&!tr.fim&&!tr.dica)tr.dica=trMelhor(s,2);
+  if(ajuda()&&s.vez===1&&!tr.fim&&!tr.dica)tr.dica=trMelhor(s,s.mao[1]>0?3:4);
   let alvos=[];
   if(tr.pend)alvos=ms.filter(m=>m.f===tr.pend.f&&m.t===tr.pend.t).map(m=>m.r);
   else if(s.mao[1]>0)alvos=[...new Set(ms.map(m=>m.t))];
@@ -2733,7 +2763,7 @@ function trAplica(m){tr.s=trFaz(tr.s,m);tr.lances++;tr.dica=null;
   return false;}
 function trPC(){
   msg('#tr-msg','O computador está pensando…');
-  setTimeout(()=>{const nv=$('#tr-dif').value;const m=nv==='facil'?trMelhor(tr.s,1,120):nv==='medio'?trMelhor(tr.s,2,20):trMelhor(tr.s,tr.s.mao[-1]>0?3:4,3);
+  setTimeout(()=>{const nv=$('#tr-dif').value;const m=ajuda()?trPior(tr.s,2):nv==='facil'?trMelhor(tr.s,1,120):nv==='medio'?trMelhor(tr.s,2,20):trMelhor(tr.s,tr.s.mao[-1]>0?3:4,3);
     const fim=trAplica(m);trDesenha();if(!fim)trInstr(m.r>0||m.r===0?'O computador fez um moinho e tirou uma peça sua. Sua vez.':null);},60);
 }
 $('#tr-tab').onclick=e=>{
@@ -2802,6 +2832,7 @@ function dmBusca(b,lado,prof,a,be){
   for(const m of ms){const v=-dmBusca(dmFaz(b,m),-lado,prof-1,-be,-a);if(v>a)a=v;if(a>=be)break;}
   return a;
 }
+function dmPior(b,lado,prof){let mel=null,mv=Infinity;for(const m of shuffle(dmLegais(b,lado))){const v=-dmBusca(dmFaz(b,m),-lado,prof-1,-Infinity,Infinity);if(v<mv){mv=v;mel=m;}}return mel;}
 function dmMelhor(b,lado,prof,ruido=0){let mel=null,mv=-Infinity;
   for(const m of shuffle(dmLegais(b,lado))){const v=-dmBusca(dmFaz(b,m),-lado,prof-1,-Infinity,Infinity)+Math.random()*ruido;if(v>mv){mv=v;mel=m;}}return mel;}
 let dm={};
@@ -2809,7 +2840,7 @@ function dmNovo(){dm={b:dmInicial(),vez:1,sel:-1,fim:false,ult:null,semCap:0,dic
 function dmDesenha(){
   const ms=dm.vez===1&&!dm.fim?dmLegais(dm.b,1):[];
   const origens=new Set(ms.map(m=>m.f)),alvos=dm.sel>=0?ms.filter(m=>m.f===dm.sel).map(m=>m.t):[];
-  if(ajuda()&&dm.vez===1&&!dm.fim&&!dm.dica)dm.dica=dmMelhor(dm.b,1,4);
+  if(ajuda()&&dm.vez===1&&!dm.fim&&!dm.dica)dm.dica=dmMelhor(dm.b,1,6);
   $('#dm-tab').innerHTML=dm.b.map((p,sq)=>{const r=sq>>3,c=sq&7,cl=['tb-c',(r+c)%2?'esc':'cla'];
     if(sq===dm.sel)cl.push('sel');if(alvos.includes(sq))cl.push('alvo');if(origens.has(sq)&&dm.sel<0)cl.push('pode');
     if(dm.ult&&(sq===dm.ult.f||sq===dm.ult.t))cl.push('ult');
@@ -2835,7 +2866,7 @@ $('#dm-tab').onclick=e=>{
     if(op.length){dmAplica(op[0]);dm.sel=-1;dmDesenha();if(dmChecaFim())return;
       msg('#dm-msg','O computador está pensando…');
       setTimeout(()=>{const nv=$('#dm-dif').value;
-        const m=nv==='facil'?dmMelhor(dm.b,-1,1,150):nv==='medio'?dmMelhor(dm.b,-1,3,20):dmMelhor(dm.b,-1,6,3);
+        const m=ajuda()?dmPior(dm.b,-1,3):nv==='facil'?dmMelhor(dm.b,-1,1,150):nv==='medio'?dmMelhor(dm.b,-1,3,20):dmMelhor(dm.b,-1,6,3);
         dmAplica(m);dmDesenha();if(!dmChecaFim())msg('#dm-msg',m.caps.length?`O computador capturou ${m.caps.length} peça(s). Sua vez.`:'Sua vez.');},60);return;}}
   if(ms.some(m=>m.f===sq))dm.sel=sq;
   else{dm.sel=-1;if(Math.sign(dm.b[sq])===1&&ms.length&&ms[0].caps.length)msg('#dm-msg','Captura obrigatória: escolha uma peça que pode capturar.','erro');}
@@ -2921,6 +2952,7 @@ function xzBusca(s,prof,alfa,beta){
   for(const m of ms){const v=-xzBusca(xzFaz(s,m),prof-1,-beta,-alfa);if(v>alfa)alfa=v;if(alfa>=beta)break;}
   return alfa;
 }
+function xzPior(s,prof){let mel=null,mv=Infinity;for(const m of shuffle(xzLegais(s).slice())){const v=-xzBusca(xzFaz(s,m),prof-1,-Infinity,Infinity);if(v<mv){mv=v;mel=m;}}return mel;}
 function xzMelhor(s,prof,ruido=0){
   const ms=xzLegais(s);let melhor=null,mv=-Infinity;
   for(const m of shuffle(ms.slice())){const v=-xzBusca(xzFaz(s,m),prof-1,-Infinity,Infinity)+Math.random()*ruido;if(v>mv){mv=v;melhor=m;}}
@@ -2933,7 +2965,7 @@ function xzNovo(){
 }
 function xzDesenha(){
   const legais=xz.sel>=0?xzLegais(xz.s).filter(m=>m.f===xz.sel).map(m=>m.t):[];
-  if(!xz.fim&&xz.s.w&&ajuda()&&!xz.dica)xz.dica=xzMelhor(xz.s,2);
+  if(!xz.fim&&xz.s.w&&ajuda()&&!xz.dica)xz.dica=xzMelhor(xz.s,3);
   const rei=xzAtacada(xz.s.b,xzReiSq(xz.s.b,xz.s.w),!xz.s.w)?xzReiSq(xz.s.b,xz.s.w):-1;
   $('#xz-tab').innerHTML=xz.s.b.map((p,sq)=>{
     const r=sq>>3,c=sq&7,cl=['tb-c',(r+c)%2?'esc':'cla'];
@@ -2955,7 +2987,7 @@ function xzFim(){
   return true;
 }
 function xzJogaPC(){
-  const nv=$('#xz-dif').value,m=nv==='facil'?xzMelhor(xz.s,1,250):nv==='medio'?xzMelhor(xz.s,2,30):xzMelhor(xz.s,3,5);
+  const nv=$('#xz-dif').value,m=ajuda()?xzPior(xz.s,2):nv==='facil'?xzMelhor(xz.s,1,250):nv==='medio'?xzMelhor(xz.s,2,30):xzMelhor(xz.s,3,5);
   xz.s=xzFaz(xz.s,m);xz.ult=m;xz.dica=null;xzDesenha();
   if(!xzFim())msg('#xz-msg',xzAtacada(xz.s.b,xzReiSq(xz.s.b,true),false)?'Xeque! Proteja seu rei.':'Sua vez.');
 }
@@ -2991,12 +3023,13 @@ function rvBusca(b,l,p,a,be){
   if(!p)return rvAval(b,l);
   ms.sort((x,y)=>RV_PESO[y.i]-RV_PESO[x.i]);
   for(const m of ms){const v=-rvBusca(rvFaz(b,m,l),-l,p-1,-be,-a);if(v>a)a=v;if(a>=be)break;}return a;}
+function rvPior(b,l,p){let mel=null,mv=Infinity;for(const m of shuffle(rvLances(b,l))){const v=-rvBusca(rvFaz(b,m,l),-l,p-1,-Infinity,Infinity);if(v<mv){mv=v;mel=m;}}return mel;}
 function rvMelhor(b,l,p,ruido=0){let mel=null,mv=-Infinity;for(const m of shuffle(rvLances(b,l))){const v=-rvBusca(rvFaz(b,m,l),-l,p-1,-Infinity,Infinity)+Math.random()*ruido;if(v>mv){mv=v;mel=m;}}return mel;}
 let rv={};
 function rvNovo(){const b=Array(64).fill(0);b[27]=b[36]=-1;b[28]=b[35]=1;rv={b,fim:false,ult:-1,dica:null,pensa:false};msg('#rv-msg','Você joga com as pretas ⚫. Sua vez!');rvDesenha();}
 function rvDesenha(){
   const ms=!rv.fim&&!rv.pensa?rvLances(rv.b,1):[];
-  if(ajuda()&&ms.length&&!rv.dica)rv.dica=rvMelhor(rv.b,1,3);
+  if(ajuda()&&ms.length&&!rv.dica)rv.dica=rvMelhor(rv.b,1,5);
   $('#rv-tab').innerHTML=rv.b.map((v,i)=>`<div class="tb-c rv ${ms.some(m=>m.i===i)?'alvo':''} ${i===rv.ult?'ult':''} ${ajuda()&&rv.dica&&rv.dica.i===i?'aj':''}" data-i="${i}">${v?`<span class="rv-p ${v>0?'pt':'bc'}"></span>`:''}</div>`).join('');
   const n1=rv.b.filter(x=>x===1).length,n2=rv.b.filter(x=>x===-1).length;$('#rv-info').textContent=`Você ⚫ ${n1} × ${n2} ⚪ Computador`;
 }
@@ -3010,7 +3043,7 @@ function rvPC(){
   rv.pensa=true;rvDesenha();msg('#rv-msg','O computador está pensando…');
   setTimeout(()=>{
     const nv=$('#rv-dif').value;let txt='';
-    do{const m=rvMelhor(rv.b,-1,nv==='facil'?1:nv==='medio'?3:5,nv==='facil'?60:nv==='medio'?8:0);
+    do{const m=ajuda()?rvPior(rv.b,-1,3):rvMelhor(rv.b,-1,nv==='facil'?1:nv==='medio'?3:5,nv==='facil'?60:nv==='medio'?8:0);
       if(!m)break;rv.b=rvFaz(rv.b,m,-1);rv.ult=m.i;
       if(rvLances(rv.b,1).length)break;if(rvFim()){rv.pensa=false;return;}txt='Você não tem jogada e passou a vez. ';
     }while(rvLances(rv.b,-1).length);
@@ -3043,13 +3076,16 @@ function l4Busca(b,l,p,a,be){
   if(!p)return l4Aval(b,l);
   for(const c of cols){const nb=b.slice();nb[l4Livre(b,c)*L4C+c]=l;
     const v=l4Venceu(nb,l)?100000+p:-l4Busca(nb,-l,p-1,-be,-a);if(v>a)a=v;if(a>=be)break;}return a;}
+function l4Pior(b,l,p){let mel=-1,mv=Infinity;
+  for(const c of shuffle(L4_ORD.filter(c=>l4Livre(b,c)>=0))){const nb=b.slice();nb[l4Livre(b,c)*L4C+c]=l;
+    const v=l4Venceu(nb,l)?100000+p:-l4Busca(nb,-l,p-1,-Infinity,Infinity);if(v<mv){mv=v;mel=c;}}return mel;}
 function l4Melhor(b,l,p,ruido=0){let mel=-1,mv=-Infinity;
   for(const c of shuffle(L4_ORD.filter(c=>l4Livre(b,c)>=0))){const nb=b.slice();nb[l4Livre(b,c)*L4C+c]=l;
     const v=(l4Venceu(nb,l)?100000+p:-l4Busca(nb,-l,p-1,-Infinity,Infinity))+Math.random()*ruido;if(v>mv){mv=v;mel=c;}}return mel;}
 let l4={};
 function l4Novo(){l4={b:Array(L4C*L4L).fill(0),fim:false,ult:-1,lin:null,dica:-1,pensa:false};msg('#l4-msg','Você joga com o vermelho 🔴. Toque numa coluna.');l4Desenha();}
 function l4Desenha(){
-  if(ajuda()&&!l4.fim&&!l4.pensa&&l4.dica<0)l4.dica=l4Melhor(l4.b,1,5);
+  if(ajuda()&&!l4.fim&&!l4.pensa&&l4.dica<0)l4.dica=l4Melhor(l4.b,1,7);
   $('#l4-tab').innerHTML=l4.b.map((v,i)=>{const c=i%L4C;return `<div class="l4-c ${l4.lin&&l4.lin.includes(i)?'lin':''} ${i===l4.ult?'ult':''}" data-c="${c}">${v?`<span class="l4-p ${v>0?'vm':'am'}"></span>`:''}${ajuda()&&i<L4C&&c===l4.dica?'<i class="l4-aj"></i>':''}</div>`;}).join('');
 }
 function l4Joga(c,l){const r=l4Livre(l4.b,c);l4.b[r*L4C+c]=l;l4.ult=r*L4C+c;l4.dica=-1;
@@ -3059,7 +3095,7 @@ function l4Joga(c,l){const r=l4Livre(l4.b,c);l4.b[r*L4C+c]=l;l4.ult=r*L4C+c;l4.d
 $('#l4-tab').onclick=e=>{const d=e.target.closest('[data-c]');if(!d||l4.fim||l4.pensa)return;const c=+d.dataset.c;
   if(l4Livre(l4.b,c)<0)return msg('#l4-msg','Essa coluna está cheia.','erro');
   if(l4Joga(c,1))return;l4.pensa=true;l4Desenha();msg('#l4-msg','O computador está pensando…');
-  setTimeout(()=>{const nv=$('#l4-dif').value;const m=l4Melhor(l4.b,-1,nv==='facil'?1:nv==='medio'?4:7,nv==='facil'?40:nv==='medio'?3:0);
+  setTimeout(()=>{const nv=$('#l4-dif').value;const m=ajuda()?l4Pior(l4.b,-1,4):l4Melhor(l4.b,-1,nv==='facil'?1:nv==='medio'?4:7,nv==='facil'?40:nv==='medio'?3:0);
     l4.pensa=false;if(!l4Joga(m,-1)){l4Desenha();msg('#l4-msg','Sua vez.');}},60);};
 $('#l4-novo').onclick=l4Novo;$('#l4-dif').onchange=l4Novo;
 
@@ -3079,12 +3115,14 @@ function mcBusca(a,eu,p,al,be){ // valor para quem joga (eu=true: você)
   for(const i of ms){const r=mcSemeia(a,i,eu);let v;
     if(r.fim)v=(eu?r.a[6]-r.a[13]:r.a[13]-r.a[6])*100;else if(r.extra)v=mcBusca(r.a,eu,p-1,al,be);else v=-mcBusca(r.a,!eu,p-1,-be,-al);
     if(v>al)al=v;if(al>=be)break;}return al;}
+function mcPior(a,eu,p){let mel=-1,mv=Infinity;for(const i of shuffle(mcLances(a,eu))){const r=mcSemeia(a,i,eu);
+  const v=r.fim?(eu?r.a[6]-r.a[13]:r.a[13]-r.a[6])*100:r.extra?mcBusca(r.a,eu,p-1,-Infinity,Infinity):-mcBusca(r.a,!eu,p-1,-Infinity,Infinity);if(v<mv){mv=v;mel=i;}}return mel;}
 function mcMelhor(a,eu,p,ruido=0){let mel=-1,mv=-Infinity;for(const i of shuffle(mcLances(a,eu))){const r=mcSemeia(a,i,eu);
   const v=(r.fim?(eu?r.a[6]-r.a[13]:r.a[13]-r.a[6])*100:r.extra?mcBusca(r.a,eu,p-1,-Infinity,Infinity):-mcBusca(r.a,!eu,p-1,-Infinity,Infinity))+Math.random()*ruido;if(v>mv){mv=v;mel=i;}}return mel;}
 let mc={};
 function mcNovo(){mc={a:[4,4,4,4,4,4,0,4,4,4,4,4,4,0],fim:false,pensa:false,ult:-1,dica:-1};msg('#mc-msg','Suas covas são as de baixo. Toque numa cova para semear.');mcDesenha();}
 function mcDesenha(){
-  const a=mc.a;if(ajuda()&&!mc.fim&&!mc.pensa&&mc.dica<0)mc.dica=mcMelhor(a,true,6);
+  const a=mc.a;if(ajuda()&&!mc.fim&&!mc.pensa&&mc.dica<0)mc.dica=mcMelhor(a,true,8);
   const cova=(i,eu)=>`<div class="mc-cova ${eu&&a[i]&&!mc.fim?'pode':''} ${i===mc.ult?'ult':''} ${ajuda()&&i===mc.dica?'aj':''}" ${eu?`data-i="${i}"`:''}><b>${a[i]}</b><span class="mc-sem">${'•'.repeat(Math.min(a[i],12))}</span></div>`;
   $('#mc-tab').innerHTML=`<div class="mc-dep">${a[13]}<small>PC</small></div>
     <div class="mc-lin">${[12,11,10,9,8,7].map(i=>cova(i,false)).join('')}</div>
@@ -3095,7 +3133,7 @@ function mcConfereFim(r){if(!r.fim)return false;mc.fim=true;mcDesenha();const e=
   if(e>p){msg('#mc-msg',`🎉 Você venceu por ${e} a ${p}!`,'ok');ganhou('mancala');mostraFato('#mc-msg');}
   else if(e<p)msg('#mc-msg',`O computador venceu por ${p} a ${e}.`,'erro');else msg('#mc-msg',`Empate: ${e} a ${p}.`);return true;}
 function mcPC(){mc.pensa=true;mcDesenha();msg('#mc-msg','O computador está pensando…');
-  setTimeout(function vez(){const nv=$('#mc-dif').value;const i=mcMelhor(mc.a,false,nv==='facil'?1:nv==='medio'?4:10,nv==='facil'?8:nv==='medio'?1:0);
+  setTimeout(function vez(){const nv=$('#mc-dif').value;const i=ajuda()?mcPior(mc.a,false,4):mcMelhor(mc.a,false,nv==='facil'?1:nv==='medio'?4:10,nv==='facil'?8:nv==='medio'?1:0);
     const r=mcSemeia(mc.a,i,false);mc.a=r.a;mc.ult=i;mcDesenha();if(mcConfereFim(r)){mc.pensa=false;return;}
     if(r.extra){msg('#mc-msg','A última semente do computador caiu no depósito dele: ele joga de novo…');setTimeout(vez,700);return;}
     mc.pensa=false;mc.dica=-1;mcDesenha();msg('#mc-msg','Sua vez.');},500);}
@@ -3115,6 +3153,7 @@ const bnAfundou=(f,t)=>f.nav[t].every(i=>f.tiros[i]);
 const bnPerdeu=f=>f.nav.every((_,t)=>bnAfundou(f,t));
 function bnTiroPC(nv){
   const f=bn.eu,livres=[...Array(100).keys()].filter(i=>!f.tiros[i]);
+  if(ajuda()){const agua=livres.filter(i=>!(f.g[i]>=0));if(agua.length)return agua[rnd(agua.length)];}
   if(nv==='facil')return livres[rnd(livres.length)];
   const acertoAberto=livres.length&&[...Array(100).keys()].filter(i=>f.tiros[i]&&f.g[i]>=0&&!bnAfundou(f,f.g[i]));
   const viz=i=>[i-10,i+10,i%10?i-1:-1,i%10<9?i+1:-1].filter(x=>x>=0&&x<100);
@@ -3444,6 +3483,7 @@ let jv,jvVezPc=false;const JV_L=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8]
 function jvLinha(b){for(const l of JV_L)if(b[l[0]]&&b[l[0]]===b[l[1]]&&b[l[1]]===b[l[2]])return l;return null;}
 function jvMM(b,q){const l=jvLinha(b);if(l)return b[l[0]]===-1?10:-10;if(b.every(Boolean))return 0;
   let m=q===-1?-99:99;for(let i=0;i<9;i++)if(!b[i]){b[i]=q;const v=jvMM(b,-q);b[i]=0;m=q===-1?Math.max(m,v-(v>0?1:0)):Math.min(m,v+(v<0?1:0));}return m;}
+function jvPior(b){let mi=[],mv=99;for(let i=0;i<9;i++)if(!b[i]){b[i]=-1;const v=jvMM(b,1);b[i]=0;if(v<mv){mv=v;mi=[i];}else if(v===mv)mi.push(i);}return mi[rnd(mi.length)];}
 function jvMelhor(b,q){let mi=[],mv=q===-1?-99:99;for(let i=0;i<9;i++)if(!b[i]){b[i]=q;const v=jvMM(b,-q);b[i]=0;
   if(q===-1?v>mv:v<mv){mv=v;mi=[i];}else if(v===mv)mi.push(i);}return mi[rnd(mi.length)];}
 function jvNovo(){jv={b:Array(9).fill(0),fim:false,lin:null,pensa:false};jvVezPc=!jvVezPc;
@@ -3456,7 +3496,7 @@ function jvFim(){const l=jvLinha(jv.b);if(l){jv.lin=l;jv.fim=true;jvDesenha();
   if(jv.b.every(Boolean)){jv.fim=true;jvDesenha();msg('#jv-msg','Deu velha! Empate.');return true;}return false;}
 function jvPc(){const nv=$('#jv-dif').value,livres=jv.b.map((v,i)=>v?-1:i).filter(i=>i>=0);
   const chance=nv==='facil'?0.25:nv==='medio'?0.7:1;
-  const i=Math.random()<chance?jvMelhor(jv.b.slice(),-1):livres[rnd(livres.length)];
+  const i=ajuda()?jvPior(jv.b.slice()):Math.random()<chance?jvMelhor(jv.b.slice(),-1):livres[rnd(livres.length)];
   jv.b[i]=-1;jv.pensa=false;if(!jvFim()){jvDesenha();msg('#jv-msg','Sua vez.');}}
 $('#jv-tab').onclick=e=>{const d=e.target.closest('[data-i]');if(!d||jv.fim||jv.pensa)return;const i=+d.dataset.i;if(jv.b[i])return;
   jv.b[i]=1;if(jvFim())return;jv.pensa=true;jvDesenha();msg('#jv-msg','O computador está pensando…');setTimeout(jvPc,400);};
