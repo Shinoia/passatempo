@@ -408,6 +408,7 @@ body.em-jogo .vs-caixa{display:none!important}
 @keyframes kiEntra{from{transform:scale(0) rotate(-20deg);opacity:0}to{transform:scale(1);opacity:1}}
 @keyframes kiNuvem{from{transform:translateX(-30%)}to{transform:translateX(30%)}}
 @media (prefers-reduced-motion:reduce){.ki *,.ki:before,.card.ki-home .ic{animation:none!important}}
+.auto-cx{display:inline-flex;align-items:center;gap:6px;font-size:.9em;cursor:pointer;user-select:none;white-space:nowrap}.auto-cx input{width:18px;height:18px;margin:0;cursor:pointer}.ki .auto-cx{background:#fff;border-radius:16px;padding:6px 12px;font-weight:700}#auto-aviso{white-space:nowrap;position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#1e293b;color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;z-index:70;box-shadow:0 6px 20px #0004}
 </style>
 </head>
 <body>
@@ -3923,6 +3924,47 @@ function kiInicia(){
   try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{kiVozPt=null;};}catch(e){}
   kiHub();
 }
+
+/* ===== Reinício automático: depois de vencer ou perder, começa outra partida em 3 segundos ===== */
+const AUTO_JOGOS={
+  cacapalavras:{e:()=>ws,novo:'#ws-novo'},cruzadinha:{e:()=>cw,novo:'#cw-novo'},sudoku:{e:()=>sd,novo:'#sd-novo'},
+  criptograma:{e:()=>cr,novo:'#cr-novo'},embaralhadas:{e:()=>em,novo:'#em-novo'},labirinto:{e:()=>lb,novo:'#lb-novo'},
+  mapa:{e:()=>mp.lista,novo:'#mp-novo'},escape:{e:()=>es,novo:'#es-novo'},memoria:{e:()=>jm,novo:'#jm-novo'},
+  domino:{e:()=>dom,fim:()=>dom.fim,novo:'#do-novo'},trilha:{e:()=>tr,fim:()=>tr.fim,novo:'#tr-novo'},dama:{e:()=>dm,fim:()=>dm.fim,novo:'#dm-novo'},
+  xadrez:{e:()=>xz,fim:()=>xz.fim,novo:'#xz-novo'},reversi:{e:()=>rv,fim:()=>rv.fim,novo:'#rv-novo'},lig4:{e:()=>l4,fim:()=>l4.fim,novo:'#l4-novo'},
+  mancala:{e:()=>mc,fim:()=>mc.fim,novo:'#mc-novo'},batalhanaval:{e:()=>bn,fim:()=>bn.fim,novo:'#bn-novo'},velha:{e:()=>jv,fim:()=>jv&&jv.fim,novo:'#jv-novo'},
+  herois:{e:()=>hr,fim:()=>!!hr.fim,acao:()=>{const p=$('#hr-prox');if(hr.fim!=='morto'&&p&&p.style.display!=='none')p.click();else $('#hr-reinicia').click();}},
+  infantil:{e:()=>ki,fim:()=>!!(ki.j&&ki.acabou),acao:()=>{if(ki.j)kiAbre(ki.j.id);}}
+};
+let autoLigado=false;try{autoLigado=localStorage.getItem('pt-auto')==='1';}catch(e){}
+let autoPend=null;
+function autoAviso(t){let el=$('#auto-aviso');if(!el){el=document.createElement('div');el.id='auto-aviso';document.body.appendChild(el);}
+  el.textContent=t||'';el.style.display=t?'':'none';}
+function autoCancela(){if(autoPend){clearInterval(autoPend.int);autoPend=null;}autoAviso('');}
+function autoAgenda(jogo){
+  const J=AUTO_JOGOS[jogo];if(!autoLigado||!J||atual!==jogo||autoPend)return;
+  const alvo=J.e();let falta=3;
+  autoAviso(`🔁 Nova partida em ${falta}…`);
+  autoPend={jogo,alvo,int:setInterval(()=>{
+    if(!autoLigado||atual!==jogo||J.e()!==alvo)return autoCancela();   // saiu do jogo, desligou ou já começou outra
+    falta--;if(falta>0)return autoAviso(`🔁 Nova partida em ${falta}…`);
+    autoCancela();if(J.acao)J.acao();else{const b=$(J.novo);if(b)b.click();}
+  },1000)};
+}
+// vitória em qualquer jogo passa por ganhou()
+const _ganhouOrig=ganhou;ganhou=function(jogo,extra){const r=_ganhouOrig.apply(this,arguments);setTimeout(()=>autoAgenda(jogo),50);return r;};
+// derrota ou empate nos jogos contra o computador e nos Três Heróis
+setInterval(()=>{const J=AUTO_JOGOS[atual];if(autoLigado&&J&&J.fim&&!autoPend){try{if(J.fim())autoAgenda(atual);}catch(e){}}},600);
+function autoCaixas(){
+  Object.keys(AUTO_JOGOS).forEach(id=>{const sec=$('#'+id);if(!sec||sec.querySelector('.auto-cx'))return;
+    const lugar=id==='infantil'?sec.querySelector('.ki-topo'):sec.querySelector('.controles');if(!lugar)return;
+    const l=document.createElement('label');l.className='auto-cx';l.title='Depois de vencer ou perder, começa outra partida sozinho em 3 segundos';
+    l.innerHTML='<input type="checkbox"> 🔁 Reinício automático';lugar.appendChild(l);
+    const c=l.querySelector('input');c.checked=autoLigado;
+    c.onchange=()=>{autoLigado=c.checked;try{localStorage.setItem('pt-auto',autoLigado?'1':'0');}catch(e){}
+      document.querySelectorAll('.auto-cx input').forEach(x=>x.checked=autoLigado);if(!autoLigado)autoCancela();};});
+}
+autoCaixas();
 
 const INIT={infantil:kiInicia,velha:jvNovo,memoria:jmNovo,reversi:rvNovo,lig4:l4Novo,mancala:mcNovo,batalhanaval:bnNovo,escape:esNovo,herois:()=>hrNovo(0),domino:doNovo,trilha:trNovo,dama:dmNovo,xadrez:xzNovo,cacapalavras:wsNovo,cruzadinha:cwNovo,sudoku:sdNovo,criptograma:crNovo,embaralhadas:emNovo,labirinto:lbNovo,quiz:qzNovo,mapa:mpNovo};
 addEventListener('hashchange',rota);
