@@ -143,8 +143,8 @@ footer{text-align:center;color:var(--suave);font-size:13px;padding:10px 16px 30p
 .conta-bar{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:14px}
 .conta-bar b{font-size:15px}
 .conta-bar button{padding:6px 12px;font-size:14px}
-#login{position:fixed;inset:0;background:rgba(20,16,12,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
-#login.on{display:flex}
+#login,#troca{position:fixed;inset:0;background:rgba(20,16,12,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+#login.on,#troca.on{display:flex}
 .login-box{background:var(--card);border:2px solid var(--tinta);border-radius:8px;box-shadow:6px 6px 0 var(--tinta);padding:22px;max-width:380px;width:100%}
 .login-box h3{font-family:Georgia,serif;font-size:24px;margin:0 0 6px}
 .login-box label{display:block;font-weight:700;margin-top:12px;font-size:14px}
@@ -447,6 +447,21 @@ body.em-jogo .vs-caixa{display:none!important}
   </div>
 </div>
 
+<div id="troca" role="dialog" aria-modal="true">
+  <div class="login-box">
+    <h3>Trocar código</h3>
+    <small>O código tem 4 letras ou números. Maiúsculas e minúsculas fazem diferença.</small>
+    <label for="tc-atual">Código atual</label>
+    <input type="password" id="tc-atual" maxlength="4" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <label for="tc-novo">Código novo</label>
+    <input type="password" id="tc-novo" maxlength="4" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <label for="tc-rep">Repita o código novo</label>
+    <input type="password" id="tc-rep" maxlength="4" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <label class="lembrar"><input type="checkbox" id="tc-ver"> Mostrar código</label>
+    <div class="botoes"><button class="prim" id="tc-ok">Salvar código novo</button><button id="tc-cancelar">Voltar</button></div>
+    <div class="msg erro" id="tc-msg"></div>
+  </div>
+</div>
 <main>
 <div class="vs-caixa" id="vs-home"><div class="vs-topo"><b>💡 Você sabia?</b><button id="vs-novo" type="button">🔄 Outra</button></div><p id="vs-txt"></p></div>
 <div class="vs-caixa inuteis" id="inuteis" style="display:none"><div class="vs-topo"><b>🤷 Curiosidades inúteis</b><button id="in-novo" type="button">🔄 Outra</button></div><p id="in-txt"></p></div>
@@ -2162,9 +2177,23 @@ async function contaEntrar(nick,cod,lembrar){
   const r=await api({acao:'entrar',nick,codigo:cod});
   if(!r||!r.ok)throw new Error((r&&r.erro)||'Não foi possível entrar.');
   conta.nick=r.nick;conta.cod=cod;conta.dados=normaliza(r.perfil);conta.ajuda=!!r.ajuda;conta.lido=Date.now();
+  conta.trocaCodigo=(Number(r.versao)||0)>=9;
   conta.antigo=!r.perfil||(Number(r.versao)||0)<6;   // servidor ainda com o Apps Script antigo
   try{if(lembrar)localStorage.setItem(LOGIN_KEY,JSON.stringify({nick:r.nick,cod}));else localStorage.removeItem(LOGIN_KEY);}catch(e){}
   contaMudou();return r;
+}
+/* troca o próprio código: vai na fila, para nenhum ponto ser enviado com o código velho */
+function contaTrocarCodigo(velho,novo){
+  const nick=conta.nick;
+  const pedido=fila.then(async()=>{
+    const r=await fetch(SERVIDOR_URL,{method:'POST',body:new URLSearchParams({acao:'trocar_codigo',nick,codigo:velho,novo})}).then(x=>x.json());
+    if(!r||!r.trocado)throw new Error(r&&r.sair&&!/espere|aguarde/i.test(r.erro||'')?'O código atual está incorreto.':(r&&r.erro)||'Não foi possível trocar o código.');
+    if(nick!==conta.nick)return;
+    conta.cod=novo;
+    try{if(localStorage.getItem(LOGIN_KEY))localStorage.setItem(LOGIN_KEY,JSON.stringify({nick,cod:novo}));}catch(e){}
+  });
+  fila=pedido.catch(()=>{});
+  return pedido;
 }
 function contaSair(){
   conta.nick='';conta.cod='';conta.dados=null;conta.ajuda=false;semLogin=perfilVazio();fila=Promise.resolve();
@@ -2176,7 +2205,7 @@ let fila=Promise.resolve();
 function enviar(params){
   if(!logado())return;
   const nick=conta.nick,cod=conta.cod;
-  fila=fila.then(()=>api(Object.assign({nick,codigo:cod},params)).then(r=>receber(r,nick)).catch(()=>{}));
+  fila=fila.then(()=>api(Object.assign({nick,codigo:nick===conta.nick?conta.cod:cod},params)).then(r=>receber(r,nick)).catch(()=>{}));
 }
 function receber(r,nick){
   if(!r||nick!==conta.nick)return;
@@ -2189,8 +2218,9 @@ function receber(r,nick){
 function contaAtualizar(forcar){
   if(!logado()||(!forcar&&Date.now()-(conta.lido||0)<8000))return;
   conta.lido=Date.now();
-  const nick=conta.nick;
-  api({acao:'perfil',nick,codigo:conta.cod}).then(r=>{
+  const nick=conta.nick,cod=conta.cod;
+  api({acao:'perfil',nick,codigo:cod}).then(r=>{
+    if(cod!==conta.cod)return;               // o código foi trocado enquanto a resposta vinha
     const antes=JSON.stringify(conta.dados);receber(r,nick);
     if(r&&r.ok&&JSON.stringify(conta.dados)!==antes&&atual==='quiz'&&!$('#qz-exp.on'))qzProxima();
   }).catch(()=>{});
@@ -2217,7 +2247,8 @@ function pontuou(jogo,pts,detalhe){
 function alertaConta(t){const b=$('#conta-bar');b.innerHTML=`<span style="color:var(--erro);font-weight:700">${esc(t)}</span>`;setTimeout(desenhaBarra,4000);}
 function desenhaBarra(){
   const b=$('#conta-bar');
-  if(logado()){b.innerHTML=`<span>👤 <b>${esc(conta.nick)}</b></span><button id="cb-trocar">Trocar nick</button><button id="cb-sair">Sair</button>`;
+  if(logado()){b.innerHTML=`<span>👤 <b>${esc(conta.nick)}</b></span><button id="cb-trocar">Trocar nick</button>${conta.trocaCodigo?'<button id="cb-codigo">Trocar código</button>':''}<button id="cb-sair">Sair</button>`;
+    if(conta.trocaCodigo)$('#cb-codigo').onclick=abrirTroca;
     $('#cb-trocar').onclick=abrirLogin;$('#cb-sair').onclick=contaSair;}
   else{b.innerHTML=`<button class="prim" id="cb-entrar">👤 Entrar com nick (opcional)</button>`;$('#cb-entrar').onclick=abrirLogin;}
 }
@@ -2274,6 +2305,27 @@ $('#lg-ver').onchange=e=>{$('#lg-cod').type=e.target.checked?'text':'password';}
 $('#lg-nick').onkeydown=e=>{if(e.key==='Enter')$('#lg-cod').focus();};
 $('#lg-cancelar').onclick=fecharLogin;
 $('#login').onclick=e=>{if(e.target.id==='login')fecharLogin();};
+function abrirTroca(){
+  ['tc-atual','tc-novo','tc-rep'].forEach(i=>{$('#'+i).value='';$('#'+i).type='password';});
+  $('#tc-ver').checked=false;$('#tc-msg').textContent='';$('#tc-ok').disabled=false;
+  $('#troca').classList.add('on');setTimeout(()=>$('#tc-atual').focus(),50);
+}
+function fecharTroca(){$('#troca').classList.remove('on');}
+async function enviarTroca(){
+  const [atual,novo,rep]=['tc-atual','tc-novo','tc-rep'].map(i=>$('#'+i).value.trim()),m=$('#tc-msg'),bt=$('#tc-ok');
+  const erro=t=>{m.className='msg erro';m.textContent=t;};
+  if(bt.disabled)return;
+  if(!/^[A-Za-z0-9]{4}$/.test(atual)||!/^[A-Za-z0-9]{4}$/.test(novo))return erro('Cada código precisa ter exatamente 4 letras ou números.');
+  if(novo!==rep)return erro('Os dois códigos novos estão diferentes.');
+  if(novo===atual)return erro('O código novo precisa ser diferente do atual.');
+  bt.disabled=true;m.className='msg';m.textContent='Salvando…';
+  try{await contaTrocarCodigo(atual,novo);m.className='msg ok';m.textContent='Código trocado! Guarde bem o novo.';setTimeout(fecharTroca,1600);}
+  catch(e){erro(e.message==='Failed to fetch'?'Não foi possível conectar ao servidor. Tente de novo.':e.message);bt.disabled=false;}
+}
+$('#tc-ok').onclick=enviarTroca;$('#tc-cancelar').onclick=fecharTroca;
+$('#tc-ver').onchange=e=>['tc-atual','tc-novo','tc-rep'].forEach(i=>{$('#'+i).type=e.target.checked?'text':'password';});
+$('#tc-rep').onkeydown=e=>{if(e.key==='Enter')enviarTroca();};
+$('#troca').onclick=e=>{if(e.target.id==='troca')fecharTroca();};
 function contaIniciar(){
   desenhaBarra();
   let s=null;try{s=JSON.parse(localStorage.getItem(LOGIN_KEY));}catch(e){}
