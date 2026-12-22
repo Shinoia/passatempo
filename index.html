@@ -439,6 +439,7 @@ body.em-jogo .vs-caixa{display:none!important}
     <input type="text" id="lg-nick" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ex.: Campeao123">
     <label for="lg-cod">Código de 4 caracteres</label>
     <input type="password" id="lg-cod" maxlength="4" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ex.: A7k2">
+    <label class="lembrar"><input type="checkbox" id="lg-ver"> Mostrar código</label>
     <small>Letras e números. Maiúsculas e minúsculas fazem diferença. Nick novo? Ele é criado com este código. Nick que já existe? Só entra quem souber o código.</small>
     <label class="lembrar"><input type="checkbox" id="lg-lembrar" checked> Continuar conectado neste aparelho</label>
     <div class="botoes"><button class="prim" id="lg-ok">Entrar</button><button id="lg-cancelar">Jogar sem login</button></div>
@@ -2251,6 +2252,7 @@ function contaMudou(){
 }
 function abrirLogin(){
   $('#lg-nick').value=conta.nick||'';$('#lg-cod').value='';$('#lg-msg').textContent='';
+  $('#lg-ver').checked=false;$('#lg-cod').type='password';
   $('#login').classList.add('on');setTimeout(()=>$('#lg-nick').focus(),50);
 }
 function fecharLogin(){$('#login').classList.remove('on');}
@@ -2268,6 +2270,7 @@ async function enviarLogin(){
 }
 $('#lg-ok').onclick=enviarLogin;
 $('#lg-cod').onkeydown=e=>{if(e.key==='Enter')enviarLogin();};
+$('#lg-ver').onchange=e=>{$('#lg-cod').type=e.target.checked?'text':'password';};
 $('#lg-nick').onkeydown=e=>{if(e.key==='Enter')$('#lg-cod').focus();};
 $('#lg-cancelar').onclick=fecharLogin;
 $('#login').onclick=e=>{if(e.target.id==='login')fecharLogin();};
