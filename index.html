@@ -473,7 +473,7 @@ body.em-jogo .vs-caixa{display:none!important}
 <div id="menu" class="menu">
   <a class="card ki-home" href="#infantil"><div class="ic">🧸</div><h2>Cantinho Infantil</h2><p>29 jogos coloridos para crianças aprenderem brincando: letras, números, raciocínio, natureza e dia a dia!</p></a>
   <a class="card" href="#cacapalavras"><div class="ic">🔎</div><h2>Caça-palavras</h2><p>Palavras sobre história, direitos humanos e democracia escondidas na grade.</p></a>
-  <a class="card" href="#cruzadinha"><div class="ic">✏️</div><h2>Cruzadinha</h2><p>Dicas sobre direitos civis, Japão imperial, democracia e história.</p></a>
+  <a class="card" href="#cruzadinha"><div class="ic">✏️</div><h2>Cruzadinha</h2><p>Dicas sobre direitos civis, democracia, natureza e história.</p></a>
   <a class="card" href="#sudoku"><div class="ic">🔢</div><h2>Sudoku</h2><p>Números de 1 a 9 sem repetir. Ao terminar, um fato histórico com fonte.</p></a>
   <a class="card" href="#criptograma"><div class="ic">🔐</div><h2>Criptograma</h2><p>Cada número é uma letra. Decifre frases da Declaração dos Direitos Humanos e da Constituição.</p></a>
   <a class="card" href="#quiz"><div class="ic">🧠</div><h2>Quiz de Conhecimentos</h2><p>Política, eleições, história e o mundo. Cada resposta vem com a fonte oficial.</p></a>
@@ -792,10 +792,10 @@ body.em-jogo .vs-caixa{display:none!important}
 </main>
 
 <footer>
-  <div>© 2014–<span id="ano"></span></div>
+  <div>© 2014–<span id="ano"></span> Sabichando. Todos os direitos reservados.</div>
   <div><a href="#" data-contato style="display:inline-block;padding:10px 14px;color:var(--acento);font-weight:700">Contato</a> <a href="https://estudaevai.com.br/" style="display:inline-block;padding:10px 14px;color:var(--acento);font-weight:700">Mais sites</a></div>
   <div>@cqcfoda</div>
-  <div id="versao">Si v001 - Pla v009</div>
+  <div id="versao">Si v002 - Pla v009</div>
 </footer>
 
 <script>
@@ -809,16 +809,16 @@ const tempo=ms=>{const s=Math.round(ms/1000);return Math.floor(s/60)+':'+String(
 
 /* ================= conteúdo ================= */
 const TEMAS={
- 'Japão imperial':['KYOKUJITSU','NANQUIM','MANCHÚRIA','IMPERIALISMO','OCUPAÇÃO','COLONIZAÇÃO','COREIA','MILITARISMO','HIROSHIMA','NAGASAKI','PEARL HARBOR','HIROHITO','MEIJI','EXPANSIONISMO','CRIMES DE GUERRA','TÓQUIO','PACÍFICO','RENDIÇÃO','MEMORIAL','PAZ'],
+ 'Natureza do Brasil':['AMAZÔNIA','CERRADO','CAATINGA','PANTANAL','PAMPA','MATA ATLÂNTICA','ARARA','TUCANO','CAPIVARA','TAMANDUÁ','JABUTI','IPÊ','JATOBÁ','AÇAÍ','GUARANÁ','JACARÉ','BOTO','MANGUEZAL','CACHOEIRA','RIO NEGRO'],
  'Racismo nos EUA':['SEGREGAÇÃO','JIM CROW','ESCRAVIDÃO','ABOLIÇÃO','BOICOTE','MONTGOMERY','SELMA','BIRMINGHAM','DIREITOS CIVIS','ROSA PARKS','LUTHER KING','NAACP','DESSEGREGAÇÃO','IGUALDADE','PROTESTO','RECONSTRUÇÃO'],
  'Direitos humanos e democracia':['DEMOCRACIA','LIBERDADE','IGUALDADE','DIGNIDADE','TOLERÂNCIA','DIVERSIDADE','CIDADANIA','JUSTIÇA','DIÁLOGO','VOTO','CONSTITUIÇÃO','DIREITOS','FRATERNIDADE','EDUCAÇÃO','PAZ','RESPEITO','PLURALISMO','IMPRENSA','ASILO','REFÚGIO']
 };
 
 const PISTAS=[
- ['NANQUIM','Cidade chinesa do massacre de 1937'],
- ['MEIJI','Era em que o Japão adotou a bandeira do sol nascente (1870)'],['COREIA','País colonizado pelo Japão imperial'],
- ['SOL','Bandeira do ___ nascente, símbolo do militarismo japonês'],['EXÉRCITO','Primeiro a usar a bandeira do sol nascente, em 1870'],
- ['MARINHA','Adotou a bandeira do sol nascente em 1889'],
+ ['CERRADO','Bioma do centro do Brasil, com árvores de tronco torto'],
+ ['PANTANAL','Maior área alagada do mundo'],['COREIA','A do Sul tem Seul como capital'],
+ ['SOL','Estrela que ilumina a Terra'],['EXÉRCITO','Força Armada que atua em terra'],
+ ['MARINHA','Força Armada que atua no mar'],
  ['SEGREGAÇÃO','Separação legal entre brancos e negros'],
  ['CROW','"Jim ___": leis de segregação no sul dos EUA'],['BROWN','Caso de 1954 contra a segregação nas escolas'],
  ['DIREITOS','"Declaração Universal dos ___ Humanos"'],
@@ -1742,10 +1742,6 @@ const MUNDO=[
 ];
 NOVAS.push(...LIVROS,...MUNDO);
 NOVAS.push(
- {cat:'Japão imperial',p:'Em que ano o Exército Imperial japonês adotou a bandeira do sol nascente?',o:['1870','1945','1700'],e:'O Exército adotou a bandeira em 1870, na Era Meiji; a Marinha, em 1889.',f:{nome:'Toda Matéria — Bandeira do Japão',url:'https://www.todamateria.com.br/bandeira-do-japao/'}},
- {cat:'Japão imperial',p:'Por que a bandeira do sol nascente é polêmica na Coreia e na China?',o:['É associada às atrocidades do Japão imperial','Por ser parecida com a bandeira da ONU','Porque foi proibida pela FIFA'],e:'Para coreanos e chineses, ela lembra a ocupação e os crimes de guerra do militarismo japonês.',f:{nome:'Toda Matéria — Bandeira do Japão',url:'https://www.todamateria.com.br/bandeira-do-japao/'}},
- {cat:'Japão imperial',p:'Quando aconteceu o Massacre de Nanquim?',o:['Entre dezembro de 1937 e janeiro de 1938','Em 1905','Em 1950'],e:'Após tomar a cidade em 13/12/1937, tropas japonesas mataram civis e soldados rendidos durante semanas.',f:{nome:'Britannica — Massacre de Nanquim',url:'https://www.britannica.com/question/When-did-the-Nanjing-Massacre-take-place'}},
- {cat:'Japão imperial',p:'O que foi a Unidade 731?',o:['Unidade japonesa que fez experimentos com seres humanos','Um batalhão de resgate da Cruz Vermelha','Um navio da Marinha americana'],e:'Sediada em Harbin (China), fez experimentos letais e produziu armas biológicas entre 1936 e 1945.',f:{nome:'Wikipedia — Unidade 731',url:'https://en.wikipedia.org/wiki/Unit_731'}},
  {cat:'Racismo nos EUA',p:'O que eram as leis Jim Crow?',o:['Leis de segregação racial no sul dos EUA','Leis de proteção ambiental','Leis trabalhistas do New Deal'],e:'Vigoraram de cerca de 1877 até meados dos anos 1960 e separavam negros e brancos em escolas, transportes e espaços públicos.',f:{nome:'Politize! — Leis Jim Crow',url:'https://www.politize.com.br/leis-jim-crow/'}},
  {cat:'Racismo nos EUA',p:'Qual decisão de 1954 declarou inconstitucional a segregação nas escolas americanas?',o:['Brown v. Board of Education','Roe v. Wade','Marbury v. Madison'],e:'A Suprema Corte decidiu o caso em 17/05/1954.',f:{nome:'Politize! — Leis Jim Crow',url:'https://www.politize.com.br/leis-jim-crow/'}},
  {cat:'Direitos humanos',p:'Em que ano a ONU proclamou a Declaração Universal dos Direitos Humanos?',o:['1948','1918','1989'],e:'Ela foi adotada em 10 de dezembro de 1948, após as atrocidades da Segunda Guerra.',f:{nome:'UNICEF — Declaração Universal dos Direitos Humanos',url:'https://www.unicef.org/brazil/declaracao-universal-dos-direitos-humanos'}},
@@ -2095,8 +2091,6 @@ const FATOS=[
  ["No estudo ACTIVE, quem treinou raciocínio e velocidade de processamento ainda mantinha ganhos cognitivos 10 anos depois do treino.",{nome:"EurekAlert — estudo ACTIVE",url:'https://www.eurekalert.org/news-releases/1115860'}],
  ["A Comissão Lancet sobre demência (2024) calcula que cerca de 45% dos casos poderiam ser evitados ou adiados atacando 14 fatores de risco. Pouca educação é um deles.",{nome:"Alzheimer Europe — Comissão Lancet (2024)",url:'https://www.alzheimer-europe.org/news/2024-lancet-commission-underscores-potential-dementia-risk-reduction-identifying-14-modifiable'}],
  ["Jogos e quebra-cabeças não garantem que a demência não vai aparecer, mas, segundo a pesquisadora Joanne Ryan, atividades mentais podem ajudar a atrasar o início dela.",{nome:"Powers Health — HealthDay sobre estudo no JAMA",url:'https://www.powershealth.org/about-us/newsroom/health-library/2023/07/17/stretch-your-brain-as-you-age-lower-your-dementia-risk'}],
- ['A bandeira do sol nascente foi adotada pelo Exército japonês em 1870 e lembra, para coreanos e chineses, as atrocidades do Japão imperial.',{nome:'Toda Matéria — Bandeira do Japão',url:'https://www.todamateria.com.br/bandeira-do-japao/'}],
- ['A Unidade 731 do Exército japonês fez experimentos letais em prisioneiros e quase ninguém foi punido.',{nome:'Wikipedia — Unidade 731',url:'https://en.wikipedia.org/wiki/Unit_731'}],
  ['As leis Jim Crow mantiveram a segregação racial nos EUA até a Lei dos Direitos Civis de 1964.',{nome:'Politize! — Leis Jim Crow',url:'https://www.politize.com.br/leis-jim-crow/'}],
  ['A Declaração Universal dos Direitos Humanos nasceu em 1948, como resposta às atrocidades da Segunda Guerra.',{nome:'UNICEF — Declaração Universal dos Direitos Humanos',url:'https://www.unicef.org/brazil/declaracao-universal-dos-direitos-humanos'}],
  ['Desde 2023, injúria racial é crime de racismo: inafiançável e imprescritível.',{nome:'Planalto — Lei 14.532/2023',url:'https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14532.htm'}],
@@ -2492,11 +2486,8 @@ const MAPA_ATTR='Mapa © <a href="https://www.esri.com" target="_blank" rel="noo
 // nome, país/região, latitude, longitude, zoom inicial, o que aconteceu ali
 const LUGARES=[
  ['Muro de Berlim (Bernauer Strasse)','Alemanha',52.5352,13.3903,17,'Memorial do muro que dividiu Berlim de 1961 a 1989.'],
- ['Memorial do Massacre de Nanquim','China',32.0353,118.7440,16,'Lembra o massacre cometido por tropas japonesas entre dezembro de 1937 e janeiro de 1938.'],
- ['Unidade 731, Harbin','China',45.6083,126.6319,16,'Sede da unidade do Exército Imperial japonês que fez experimentos com seres humanos e armas biológicas.'],
  ['Parque Memorial da Paz, Hiroshima','Japão',34.3955,132.4536,16,'Primeira cidade atingida por uma bomba atômica, em 6 de agosto de 1945.'],
  ['Parque da Paz, Nagasaki','Japão',32.7765,129.8634,16,'Segunda cidade atingida por uma bomba atômica, em 9 de agosto de 1945.'],
- ['Memorial do USS Arizona, Pearl Harbor','Havaí, Estados Unidos',21.3649,-157.9500,15,'Ataque japonês de 7 de dezembro de 1941 que levou os EUA à Segunda Guerra.'],
  ['Ponte Edmund Pettus, Selma','Estados Unidos',32.4053,-87.0186,16,'Palco das marchas de 1965 pelo direito de voto dos negros.'],
  ['Escola Central de Little Rock','Estados Unidos',34.7367,-92.2980,16,'Símbolo da luta contra a segregação nas escolas, em 1957.'],
  ['Lorraine Motel, Memphis','Estados Unidos',35.1345,-90.0578,17,'Onde Martin Luther King Jr. foi assassinado, em 1968. Hoje abriga o Museu Nacional dos Direitos Civis.'],
