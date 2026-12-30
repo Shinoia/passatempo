@@ -148,8 +148,8 @@ footer{text-align:center;color:var(--suave);font-size:13px;padding:10px 16px 30p
 .conta-bar{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:14px}
 .conta-bar b{font-size:15px}
 .conta-bar button{padding:6px 12px;font-size:14px}
-#login,#troca{position:fixed;inset:0;background:rgba(20,16,12,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
-#login.on,#troca.on{display:flex}
+#login,#troca,#exclui{position:fixed;inset:0;background:rgba(20,16,12,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+#login.on,#troca.on,#exclui.on{display:flex}
 .login-box{background:var(--card);border:2px solid var(--tinta);border-radius:8px;box-shadow:6px 6px 0 var(--tinta);padding:22px;max-width:380px;width:100%}
 .login-box h3{font-family:Georgia,serif;font-size:24px;margin:0 0 6px}
 .login-box label{display:block;font-weight:700;margin-top:12px;font-size:14px}
@@ -465,6 +465,18 @@ body.em-jogo .vs-caixa{display:none!important}
     <label class="lembrar"><input type="checkbox" id="tc-ver"> Mostrar código</label>
     <div class="botoes"><button class="prim" id="tc-ok">Salvar código novo</button><button id="tc-cancelar">Voltar</button></div>
     <div class="msg erro" id="tc-msg"></div>
+  </div>
+</div>
+<div id="exclui" role="dialog" aria-modal="true" aria-labelledby="ec-tit">
+  <div class="login-box">
+    <h3 id="ec-tit">Excluir conta</h3>
+    <small>Apaga seu nick, seus pontos, sua posição no ranking e seu histórico. Não dá para desfazer.</small>
+    <label for="ec-cod">Seu código</label>
+    <input type="password" id="ec-cod" maxlength="4" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <label class="lembrar"><input type="checkbox" id="ec-ver"> Mostrar código</label>
+    <label class="lembrar"><input type="checkbox" id="ec-certo"> Quero apagar tudo para sempre</label>
+    <div class="botoes"><button class="prim" id="ec-ok">Excluir conta</button><button id="ec-cancelar">Voltar</button></div>
+    <div class="msg erro" id="ec-msg" role="status"></div>
   </div>
 </div>
 <main>
@@ -795,7 +807,7 @@ body.em-jogo .vs-caixa{display:none!important}
   <div>© 2014–<span id="ano"></span> Sabichando. Todos os direitos reservados.</div>
   <div><a href="#" data-contato style="display:inline-block;padding:10px 14px;color:var(--acento);font-weight:700">Contato</a> <a href="https://estudaevai.com.br/" style="display:inline-block;padding:10px 14px;color:var(--acento);font-weight:700">Mais sites</a></div>
   <div>@cqcfoda</div>
-  <div id="versao">Si v003 - Pla v009</div>
+  <div id="versao">Si v004 - Pla v009</div>
 </footer>
 
 <script>
@@ -2125,7 +2137,10 @@ async function contaEntrar(nick,cod,lembrar){
   conta.trocaCodigo=(Number(r.versao)||0)>=9;
   conta.antigo=!r.perfil||(Number(r.versao)||0)<6;   // servidor ainda com o Apps Script antigo
   try{if(lembrar)localStorage.setItem(LOGIN_KEY,JSON.stringify({nick:r.nick,cod}));else localStorage.removeItem(LOGIN_KEY);}catch(e){}
-  contaMudou();return r;
+  conta.exclui=false;contaMudou();
+  // o botão Excluir conta só aparece quando a planilha já sabe excluir
+  fetch(SERVIDOR_URL,{method:'POST',body:new URLSearchParams({acao:'tem_excluir'})}).then(x=>x.json()).then(x=>{if(x&&x.exclui&&logado()){conta.exclui=true;desenhaBarra();}}).catch(()=>{});
+  return r;
 }
 /* troca o próprio código: vai na fila, para nenhum ponto ser enviado com o código velho */
 function contaTrocarCodigo(velho,novo){
@@ -2136,6 +2151,16 @@ function contaTrocarCodigo(velho,novo){
     if(nick!==conta.nick)return;
     conta.cod=novo;
     try{if(localStorage.getItem(LOGIN_KEY))localStorage.setItem(LOGIN_KEY,JSON.stringify({nick,cod:novo}));}catch(e){}
+  });
+  fila=pedido.catch(()=>{});
+  return pedido;
+}
+/* apaga a conta na planilha: espera a fila, para nenhum ponto chegar depois */
+function contaExcluir(cod){
+  const nick=conta.nick;
+  const pedido=fila.then(async()=>{
+    const r=await fetch(SERVIDOR_URL,{method:'POST',body:new URLSearchParams({acao:'excluir_conta',nick,codigo:cod})}).then(x=>x.json());
+    if(!r||!r.excluida)throw new Error((r&&r.erro)||'Não foi possível excluir a conta.');
   });
   fila=pedido.catch(()=>{});
   return pedido;
@@ -2192,8 +2217,9 @@ function pontuou(jogo,pts,detalhe){
 function alertaConta(t){const b=$('#conta-bar');b.innerHTML=`<span style="color:var(--erro);font-weight:700">${esc(t)}</span>`;setTimeout(desenhaBarra,4000);}
 function desenhaBarra(){
   const b=$('#conta-bar');
-  if(logado()){b.innerHTML=`<span>👤 <b>${esc(conta.nick)}</b></span><button id="cb-trocar">Trocar nick</button>${conta.trocaCodigo?'<button id="cb-codigo">Trocar código</button>':''}<button id="cb-sair">Sair</button>`;
+  if(logado()){b.innerHTML=`<span>👤 <b>${esc(conta.nick)}</b></span><button id="cb-trocar">Trocar nick</button>${conta.trocaCodigo?'<button id="cb-codigo">Trocar código</button>':''}${conta.exclui&&!conta.ajuda?'<button id="cb-excluir">Excluir conta</button>':''}<button id="cb-sair">Sair</button>`;
     if(conta.trocaCodigo)$('#cb-codigo').onclick=abrirTroca;
+    if($('#cb-excluir'))$('#cb-excluir').onclick=abrirExclui;
     $('#cb-trocar').onclick=abrirLogin;$('#cb-sair').onclick=contaSair;}
   else{b.innerHTML=`<button class="prim" id="cb-entrar">👤 Entrar com nick (opcional)</button>`;$('#cb-entrar').onclick=abrirLogin;}
 }
@@ -2271,6 +2297,24 @@ $('#tc-ok').onclick=enviarTroca;$('#tc-cancelar').onclick=fecharTroca;
 $('#tc-ver').onchange=e=>['tc-atual','tc-novo','tc-rep'].forEach(i=>{$('#'+i).type=e.target.checked?'text':'password';});
 $('#tc-rep').onkeydown=e=>{if(e.key==='Enter')enviarTroca();};
 $('#troca').onclick=e=>{if(e.target.id==='troca')fecharTroca();};
+function abrirExclui(){
+  $('#ec-cod').value='';$('#ec-cod').type='password';$('#ec-ver').checked=$('#ec-certo').checked=false;$('#ec-msg').textContent='';$('#ec-ok').disabled=false;
+  $('#exclui').classList.add('on');setTimeout(()=>$('#ec-cod').focus(),50);
+}
+function fecharExclui(){$('#exclui').classList.remove('on');}
+async function enviarExclui(){
+  const cod=$('#ec-cod').value.trim(),m=$('#ec-msg'),bt=$('#ec-ok');
+  const erro=t=>{m.className='msg erro';m.textContent=t;bt.disabled=false;};
+  if(!/^[A-Za-z0-9]{4}$/.test(cod))return erro('Digite o seu código de 4 letras ou números.');
+  if(!$('#ec-certo').checked)return erro('Marque a caixa para confirmar.');
+  bt.disabled=true;m.className='msg';m.textContent='Excluindo…';
+  try{await contaExcluir(cod);contaSair();m.className='msg ok';m.textContent='Conta excluída. Seus dados foram apagados.';setTimeout(fecharExclui,2500);}
+  catch(e){erro(e.message==='Failed to fetch'?'Não foi possível conectar ao servidor. Tente de novo.':e.message);}
+}
+$('#ec-ok').onclick=enviarExclui;$('#ec-cancelar').onclick=fecharExclui;
+$('#ec-ver').onchange=e=>{$('#ec-cod').type=e.target.checked?'text':'password';};
+$('#ec-cod').onkeydown=e=>{if(e.key==='Enter')enviarExclui();};
+$('#exclui').onclick=e=>{if(e.target.id==='exclui')fecharExclui();};
 function contaIniciar(){
   desenhaBarra();
   let s=null;try{s=JSON.parse(localStorage.getItem(LOGIN_KEY));}catch(e){}
